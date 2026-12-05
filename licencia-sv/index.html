@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Licencia SV</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#1A56A8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Licencia SV">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: app de una columna para teléfono (máx 560px). Pantallas: Inicio, Pregunta, Resultado, Aprender, Tarjetas, Examen práctico, Respaldo */
+:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --sunk:#E1E6EB; --fg:#1A2128; --muted:#5B6773; --line:#CDD5DD;
+  --accent:#1A56A8; --accent-fg:#FFFFFF; --ok:#1E7A45; --ok-bg:#E1F3E8; --bad:#B3261E; --bad-bg:#FBE4E2; --warn:#9A5B00; --warn-bg:#FCF0DA;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:"Barlow","Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161A; --surface:#1C2227; --sunk:#262E35; --fg:#E8EDF1; --muted:#9BA7B2; --line:#343E48;
+  --accent:#6FA4F0; --accent-fg:#0D1A2C; --ok:#6FCB8E; --ok-bg:#16301F; --bad:#F08A82; --bad-bg:#3A1D1B; --warn:#F0B35A; --warn-bg:#382A12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161A; --surface:#1C2227; --sunk:#262E35; --fg:#E8EDF1; --muted:#9BA7B2; --line:#343E48;
+  --accent:#6FA4F0; --accent-fg:#0D1A2C; --ok:#6FCB8E; --ok-bg:#16301F; --bad:#F08A82; --bad-bg:#3A1D1B; --warn:#F0B35A; --warn-bg:#382A12; color-scheme:dark}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.app{max-width:560px;margin:0 auto;padding-block:18px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:2.3rem} h2{font-size:1.6rem} h3{font-size:1.3rem}
+p{margin:0}
+.muted{color:var(--muted)}
+button,textarea{font:inherit;color:inherit}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:10px;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px 16px;font-weight:700;font-size:1.03rem;cursor:pointer;text-align:center}
+.btn.primary{background:var(--accent);color:var(--accent-fg)}
+.btn.ghost{background:var(--sunk);color:var(--fg)}
+.btn.ok{background:var(--ok);color:var(--surface)}
+.btn.bad{background:var(--bad);color:var(--surface)}
+.btn:disabled{opacity:.45;cursor:default}
+.top{display:flex;align-items:center;gap:12px}
+.x{border:0;background:var(--sunk);min-width:42px;height:42px;border-radius:21px;cursor:pointer;font-size:1.1rem;flex:none;padding:0 12px}
+.hero{display:flex;gap:16px;align-items:center}
+.ring{width:90px;height:90px;flex:none}
+.ring text{font-family:var(--display);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{background:var(--sunk);border-radius:10px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-family:var(--display);font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.78rem;color:var(--muted)}
+.mode{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer}
+.mode:disabled{opacity:.55;cursor:default}
+.mode .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;font-family:var(--display);font-weight:700;font-size:1.25rem}
+.mode b{display:block;font-size:1.06rem}
+.mode span span{font-size:.9rem;color:var(--muted)}
+.mode.main{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.mode.main span span{color:inherit;opacity:.88}
+.mode.main .ico{background:rgba(255,255,255,.22)}
+.ico.a{background:var(--ok-bg);color:var(--ok)} .ico.b{background:var(--bad-bg);color:var(--bad)} .ico.c{background:var(--warn-bg);color:var(--warn)} .ico.d{background:var(--sunk);color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 .mode{flex-direction:column;align-items:flex-start;gap:8px}
+.label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.topics{display:grid;gap:8px}
+.topic{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.topic b{font-weight:600}
+.topic small{color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:7px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.weak{border-left:5px solid var(--bad)}
+.weak ul{margin:.4rem 0 0;padding-left:1.1rem}
+.tip{background:var(--warn-bg);border-radius:12px;padding:12px 14px;font-size:.93rem}
+.tip b{color:var(--warn)}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:var(--body);font-size:11px;fill:var(--muted)}
+/* pregunta */
+.prog{flex:1;height:9px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem;text-align:right;white-space:nowrap}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.timer.low{color:var(--bad)}
+.tag{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.speak{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:.9rem;font-weight:600;color:var(--accent)}
+.qtext{font-size:1.24rem;font-weight:600;line-height:1.3}
+.signbox{background:var(--sunk);border-radius:14px;display:grid;place-items:center;padding:16px}
+.signbox svg{width:140px;height:140px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer;font-size:1.02rem}
+.opt .k{width:30px;height:30px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-weight:700;flex:none;font-size:.9rem}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)} .opt.ok .k{background:var(--ok);color:var(--surface)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)} .opt.bad .k{background:var(--bad);color:var(--surface)}
+.opt.picked{border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.fb{border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:var(--ok-bg)} .fb.bad{background:var(--bad-bg)}
+.fb strong{font-family:var(--display);font-size:1.35rem}
+.fb.ok strong{color:var(--ok)} .fb.bad strong{color:var(--bad)}
+.fb .truco{font-size:.93rem;border-top:1px solid var(--line);padding-top:8px}
+.src{font-size:.8rem;color:var(--muted)}
+/* resultado */
+.score{font-family:var(--display);font-size:4.5rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.pass{color:var(--ok)} .fail{color:var(--bad)}
+.review ul{list-style:none;margin:0;padding:0}
+.review li{padding:10px 0;border-bottom:1px solid var(--line)}
+.review li:last-child{border-bottom:0}
+.review small{display:block;color:var(--ok)}
+/* aprender */
+.lesson ul{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:8px}
+.lesson li b{color:var(--accent)}
+.lesson .art{font-size:.8rem;color:var(--muted)}
+/* tarjetas */
+.flash{min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center;cursor:pointer;border:2px solid var(--line)}
+.flash .ans{font-family:var(--display);font-size:1.6rem;color:var(--ok)}
+/* práctico */
+.check{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:11px 0;cursor:pointer}
+.check:last-child{border-bottom:0}
+.check .box{width:24px;height:24px;border:2px solid var(--line);border-radius:7px;flex:none;display:grid;place-items:center;font-weight:700;margin-top:1px}
+.check.on .box{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.check.on span:last-child{color:var(--muted);text-decoration:line-through}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left}
+.sw{width:46px;height:28px;border-radius:99px;background:var(--sunk);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .2s}
+.toggle[aria-checked="true"] .sw{background:var(--ok)}
+.toggle[aria-checked="true"] .sw::after{left:21px}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);font-size:.85rem;word-break:break-all}
+.foot{font-size:.84rem;color:var(--muted);line-height:1.5}
+.foot a{color:var(--accent)}
+.msg{font-weight:600}
+@media (prefers-reduced-motion:reduce){.prog i,.sw,.sw::after{transition:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+/* ================= Señales dibujadas ================= */
+const R="#D2161E",Y="#F5C400",K="#111",W="#fff",B="#1A56A8",G="#0E7A3E",O="#F28C1E";
+const oct=(f=R)=>`<polygon points="67.6,7.5 92.5,32.4 92.5,67.6 67.6,92.5 32.4,92.5 7.5,67.6 7.5,32.4 32.4,7.5" fill="${f}" stroke="${W}" stroke-width="3"/>`;
+const tx=(t,x,y,s,c=K,w=700)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${c}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif">${t}</text>`;
+const dia=(i,f=Y)=>`<polygon points="50,3 97,50 50,97 3,50" fill="${f}" stroke="${K}" stroke-width="2"/><polygon points="50,9 91,50 50,91 9,50" fill="none" stroke="${K}" stroke-width="2.5"/>${i}`;
+const wht=i=>`<rect x="8" y="6" width="84" height="88" rx="7" fill="${W}" stroke="${K}" stroke-width="2.5"/>${i}`;
+const proh=i=>wht(i+`<circle cx="50" cy="50" r="33" fill="none" stroke="${R}" stroke-width="7"/><line x1="27" y1="27" x2="73" y2="73" stroke="${R}" stroke-width="7"/>`);
+const blu=(i,f=B)=>`<rect x="6" y="6" width="88" height="88" rx="9" fill="${f}"/><rect x="10" y="10" width="80" height="80" rx="6" fill="none" stroke="${W}" stroke-width="2"/>${i}`;
+const sw=(c=K,w=7)=>`fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+const lt=`<path d="M58 76 V50 Q58 40 48 40 H38" ${sw()}/><polygon points="40,28 24,40 40,52" fill="${K}"/>`;
+const per=(c=K,s=1,x=0,y=0)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="50" cy="27" r="6.5" fill="${c}"/><path d="M50 36 L47 57 M38 47 L50 41 L61 46 M47 57 L39 75 M47 57 L58 74" ${sw(c,5.5)}/></g>`;
+const up=(x,a,b,c=K)=>`<line x1="${x}" y1="${b}" x2="${x}" y2="${a+10}" stroke="${c}" stroke-width="7"/><polygon points="${x-9},${a+12} ${x+9},${a+12} ${x},${a}" fill="${c}"/>`;
+const dn=(x,a,b,c=K)=>`<line x1="${x}" y1="${a}" x2="${x}" y2="${b-10}" stroke="${c}" stroke-width="7"/><polygon points="${x-9},${b-12} ${x+9},${b-12} ${x},${b}" fill="${c}"/>`;
+const light=on=>{const cs=[["#E5262B","r"],["#F7C22B","y"],["#2DBA55","g"]];const bl=on.includes("blink"),rr=on.includes("r"),col=rr?"#E5262B":"#F7C22B",y0=rr?14:42;
+ return `<rect x="33" y="6" width="34" height="88" rx="8" fill="#1C1F22"/>`+cs.map(([c,k],i)=>`<circle cx="50" cy="${22+i*28}" r="10.5" fill="${on.includes(k)?c:"#3A3F44"}"/>`).join("")+(bl?`<path d="M76 ${y0} l8 -4 M78 ${y0+8} h9 M76 ${y0+16} l8 4 M24 ${y0} l-8 -4 M22 ${y0+8} h-9 M24 ${y0+16} l-8 4" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`:"");};
+const road=l=>`<rect x="2" y="2" width="96" height="96" rx="6" fill="#3A3F44"/><rect x="2" y="2" width="6" height="96" fill="#8A9096"/><rect x="92" y="2" width="6" height="96" fill="#8A9096"/>${l}`;
+const dash=(x,c)=>[6,30,54,78].map(y=>`<rect x="${x}" y="${y}" width="5" height="14" fill="${c}"/>`).join("");
+const solid=(x,c)=>`<rect x="${x}" y="2" width="5" height="96" fill="${c}"/>`;
+const ceda=`<polygon points="5,10 95,10 50,90" fill="${R}"/><polygon points="21,19 79,19 50,71" fill="${W}"/>`+tx("CEDA",50,34,10.5,R)+tx("EL PASO",50,46,10.5,R);
+const school=`<polygon points="50,4 94,40 94,96 6,96 6,40" fill="#C8DA2B" stroke="${K}" stroke-width="2"/>`+per(K,.55,8,22)+per(K,.65,32,18)+tx("ESCUELA",50,90,11);
+const agent2=`<rect x="2" y="2" width="96" height="96" rx="10" fill="#DDE6EE"/><circle cx="50" cy="26" r="9" fill="#2B3A55"/><rect x="42" y="36" width="16" height="30" rx="4" fill="#2B3A55"/><path d="M42 42 H12 M58 42 H88" ${sw("#2B3A55",7)}/><path d="M46 66 L42 90 M54 66 L58 90" ${sw("#2B3A55",7)}/>`;
+
+// [nombre, svg, qué debes hacer, grupo, ¿el dibujo trae la respuesta escrita?]
+const SIGNS=[
+ ["ALTO",oct()+tx("ALTO",50,59,24,W),"Detenerte por completo antes de la línea, aunque no venga nadie, y luego ceder el paso.","reg",1],
+ ["Ceda el paso",ceda,"Bajar la velocidad y dejar pasar a los de la otra vía; detenerte solo si hace falta.","reg",1],
+ ["No entre",`<circle cx="50" cy="50" r="45" fill="${R}"/><rect x="18" y="42" width="64" height="16" fill="${W}"/>`,"No entrar a esa calle: irías en sentido contrario.","reg",0],
+ ["Una vía",`<rect x="4" y="30" width="92" height="40" fill="${K}"/><polygon points="10,41 66,41 66,34 90,50 66,66 66,59 10,59" fill="${W}"/>`+tx("UNA VÍA",40,54,11),"Circular solo en el sentido que marca la flecha.","reg",1],
+ ["Doble vía",wht(up(36,18,82)+dn(64,18,82)),"Mantener tu derecha: hay tráfico en los dos sentidos.","reg",0],
+ ["Prohibido virar a la izquierda",proh(lt),"No doblar a la izquierda en ese cruce.","reg",0],
+ ["Prohibido virar a la derecha",proh(`<g transform="translate(100 0) scale(-1 1)">${lt}</g>`),"No doblar a la derecha en ese cruce.","reg",0],
+ ["Prohibida la vuelta en U",proh(`<path d="M40 76 V46 a11 11 0 0 1 22 0 V58" ${sw()}/><polygon points="52,56 72,56 62,72" fill="${K}"/>`),"No dar vuelta en U. Hacerla donde no se permite es falta leve, $50.","reg",0],
+ ["Prohibido estacionar",proh(tx("E",50,66,46)),"No dejar el carro estacionado en esa zona.","reg",0],
+ ["Prohibido adelantar",wht(tx("NO",50,40,17)+tx("ADELANTAR",50,62,12.5)),"No rebasar a otro vehículo en ese tramo.","reg",1],
+ ["Velocidad máxima",wht(tx("VELOCIDAD",50,28,11.5)+tx("MÁXIMA",50,42,11.5)+tx("40",50,78,34)+tx("km/h",50,90,8,K,400)),"No pasar de 40 km/h. Exceder el límite es falta muy grave, $150.","reg",1],
+ ["Conserve su derecha",wht(`<path d="M50 80 V20" stroke="${K}" stroke-width="3" stroke-dasharray="8 6"/>`+up(66,20,80)),"Circular por el carril derecho; el izquierdo es para adelantar.","reg",0],
+ ["Giro obligatorio a la derecha",`<circle cx="50" cy="50" r="45" fill="${B}"/><path d="M40 76 V52 Q40 42 50 42 H60" ${sw(W)}/><polygon points="58,30 74,42 58,54" fill="${W}"/>`,"Girar a la derecha: los círculos azules indican algo obligatorio.","reg",0],
+ ["Curva a la derecha",dia(`<path d="M42 78 V58 Q42 40 60 34" ${sw()}/><polygon points="55,23 72,31 59,44" fill="${K}"/>`),"Bajar la velocidad: viene una curva a la derecha.","prev",0],
+ ["Camino sinuoso",dia(`<path d="M46 80 Q34 70 48 61 Q62 52 48 43 Q36 35 47 28" ${sw()}/><polygon points="40,28 54,17 54,33" fill="${K}"/>`),"Bajar la velocidad: vienen varias curvas seguidas.","prev",0],
+ ["Cruce de caminos",dia(`<rect x="45" y="20" width="10" height="60" fill="${K}"/><rect x="20" y="45" width="60" height="10" fill="${K}"/>`),"Estar atento: más adelante otra calle cruza la tuya.","prev",0],
+ ["Intersección en T",dia(`<rect x="45" y="42" width="10" height="38" fill="${K}"/><rect x="20" y="33" width="60" height="10" fill="${K}"/>`),"Prepararte para doblar: la calle termina adelante.","prev",0],
+ ["Semáforo adelante",dia(`<rect x="41" y="24" width="18" height="52" rx="4" fill="${K}"/><circle cx="50" cy="34" r="5.5" fill="${R}"/><circle cx="50" cy="50" r="5.5" fill="${Y}"/><circle cx="50" cy="66" r="5.5" fill="#2DBA55"/>`),"Prepararte para detenerte: hay un semáforo adelante.","prev",0],
+ ["Alto adelante",dia(`<g transform="translate(50 40) scale(.3) translate(-50 -50)">${oct()}</g>`+up(50,58,80)),"Prepararte para detenerte: más adelante hay un ALTO.","prev",0],
+ ["Cruce de peatones",dia(per(K,.75,12.5,14)),"Estar listo para frenar: puede haber gente cruzando y tiene preferencia.","prev",0],
+ ["Zona escolar",school,"Bajar a 10 km/h a la entrada y salida de clases (art. 146 del reglamento).","prev",1],
+ ["Angostamiento de la vía",dia(`<path d="M34 80 V60 L43 42 V20 M66 80 V60 L57 42 V20" ${sw(K,6)}/>`),"Bajar la velocidad: la calle se vuelve más estrecha.","prev",0],
+ ["Pendiente pronunciada",dia(`<polygon points="20,66 80,66 80,40" fill="${K}"/>`+tx("10%",44,58,11)),"Meter una marcha más baja: viene una bajada fuerte. Nunca en neutro.","prev",0],
+ ["Túmulo",dia(`<path d="M22 64 Q50 34 78 64 Z" fill="${K}"/>`+tx("TÚMULO",50,78,8.5)),"Bajar la velocidad: hay un reductor adelante.","prev",1],
+ ["Doble vía adelante",dia(up(40,24,76)+dn(60,24,76)),"Pasarte a tu derecha: adelante la calle tendrá doble sentido.","prev",0],
+ ["Hospital",blu(tx("H",50,68,50,W)),"Manejar con cuidado y sin pitar: hay un hospital cerca.","info",0],
+ ["Estacionamiento",blu(tx("P",50,68,50,W)),"Aquí sí puedes estacionar.","info",0],
+ ["Gasolinera",blu(`<rect x="32" y="28" width="26" height="46" rx="3" fill="${W}"/><rect x="37" y="34" width="16" height="11" fill="${B}"/><path d="M58 40 h8 v24 a4 4 0 0 0 8 0 V36 l-6 -6" ${sw(W,4)}/>`),"Hay una gasolinera adelante. Al echar gasolina se apaga el motor.","info",0],
+ ["Primeros auxilios",blu(`<rect x="26" y="26" width="48" height="48" fill="${W}"/><rect x="45" y="32" width="10" height="36" fill="${R}"/><rect x="32" y="45" width="36" height="10" fill="${R}"/>`),"Hay un puesto de primeros auxilios.","info",0],
+ ["Parada de bus",blu(tx("PARADA",50,42,13,W)+tx("BUS",50,70,24,W)),"No estacionarte ahí: es falta muy grave, $150.","info",1],
+ ["Destino y distancia",`<rect x="2" y="20" width="96" height="60" rx="6" fill="${G}"/><rect x="6" y="24" width="88" height="52" rx="4" fill="none" stroke="${W}" stroke-width="2"/>`+tx("San Salvador",44,46,11.5,W)+tx("25 km",44,64,11.5,W,400)+`<polygon points="78,40 90,50 78,60" fill="${W}"/><rect x="70" y="46" width="9" height="8" fill="${W}"/>`,"Orientarte: las verdes dicen hacia dónde queda una ciudad y a qué distancia.","info",1],
+ ["Hombres trabajando",dia(tx("HOMBRES",50,47,10.5)+tx("TRABAJANDO",50,61,8.5),O),"Pasar despacio: hay trabajadores en la vía.","obra",1],
+ ["Desvío",dia(tx("DESVÍO",50,44,12)+`<path d="M32 62 H62" ${sw(K,6)}/><polygon points="60,54 72,62 60,70" fill="${K}"/>`,O),"Seguir el camino que te indican: la ruta normal está cerrada.","obra",1],
+ ["Luz amarilla fija",light(["y"]),"Desacelerar para detenerte; si ya estás encima del cruce, terminar de pasar sin exceder el límite ni frenar de golpe.","sem",0],
+ ["Amarilla intermitente",light(["y","blink"]),"Avanzar con precaución y bajar la velocidad.","sem",0],
+ ["Roja intermitente",light(["r","blink"]),"Detenerte por completo como en un ALTO y avanzar cuando sea seguro.","sem",0],
+ ["Luz roja",light(["r"]),"Detenerte antes de la línea. Pasarse el rojo es falta muy grave, $150, y hay cámaras.","sem",0],
+ ["Agente con los dos brazos extendidos",agent2,"Es «paro general»: todos los vehículos se detienen (art. 149).","sem",0],
+ ["Línea amarilla continua",road(solid(47.5,Y)),"No cruzarla para adelantar ni para dar vuelta en U.","pav",0],
+ ["Línea amarilla discontinua",road(dash(47.5,Y)),"Puedes cruzarla para adelantar, solo si el carril contrario está libre.","pav",0],
+ ["Doble línea amarilla continua",road(solid(43,Y)+solid(52,Y)),"No cruzarla en ningún sentido. Rebasarla es falta grave, $100.","pav",0],
+ ["Paso de cebra",road([14,28,42,56,70].map(x=>`<rect x="${x}" y="34" width="8" height="32" fill="${W}"/>`).join("")+`<rect x="84" y="34" width="6" height="32" fill="${W}"/>`),"Detenerte si hay alguien cruzando. No estacionar a menos de 1 m.","pav",0]
+];
+
+/* ================= Banco de preguntas ================= */
+// [tema, pregunta, correcta, incorrecta1, incorrecta2, explicación, truco?]
+// Fuentes: Reglamento General de Tránsito (RGT), Ley de Transporte Terrestre (LTT) y notas de prensa de 2026 para multas.
+const Q=[
+ // ---- Preferencias y normas ----
+ ["normas","En la ciudad, llegas a un cruce sin señales entre una calle y una avenida de la misma importancia. ¿Quién tiene preferencia?","El que va por la calle","El que va por la avenida","El que va más rápido","Si no hay señal de ALTO, la calle tiene preferencia sobre la avenida, salvo que la avenida sea de mayor importancia (RGT art. 98).","Calle: de oriente a poniente. Avenida: de norte a sur."],
+ ["normas","Dos carreteras del mismo tipo se cruzan y no hay ninguna señal. ¿A quién cedes el paso?","Al vehículo que viene por tu derecha","Al que viene por tu izquierda","Al más grande","El que llega por la izquierda cede el paso al de su derecha (RGT art. 125)."],
+ ["normas","Llegas a una señal de ALTO y no viene nadie. ¿Qué haces?","Te detienes por completo y luego avanzas","Bajas la velocidad y sigues","Pitas y pasas","El ALTO exige detención total aunque haya buena visibilidad y no venga nadie (RGT art. 124). No respetarlo es falta muy grave, $150.","ALTO es alto total, de día o de madrugada."],
+ ["normas","Vas a entrar a una carretera principal desde una calle secundaria. ¿Qué haces?","Cedes el paso a todos los que van por la principal","Entras si vienes por la derecha","Pitas y entras","Los que circulan por la vía principal tienen preferencia (RGT arts. 98 y 125)."],
+ ["normas","¿Quién tiene prioridad: un carro que sale de una calle de tierra o uno que va por la pavimentada?","El que va por la pavimentada","El que sale de la de tierra","El que llegue primero","La vía pavimentada tiene prioridad sobre la no pavimentada (RGT art. 125)."],
+ ["normas","¿Qué vehículos tienen prioridad de paso sobre todos los demás?","Los que circulan sobre rieles, como el tren","Los buses","Los camiones","El tren va primero; después los de emergencia con luces y sirena (RGT art. 125)."],
+ ["normas","Dos carros que vienen de frente van a doblar hacia la misma calle. ¿Quién pasa primero?","El que dobla a su derecha","El que dobla a su izquierda","El que llegó primero","El que dobla a la izquierda cruza el carril del otro, así que cede el paso (RGT art. 98).","Derecha primero, izquierda espera."],
+ ["normas","En un tramo tan angosto que solo pasa un carro y no hay señales, ¿quién tiene preferencia?","El que entró primero al tramo","El que va más rápido","El carro más pequeño","Pasa el que entró primero. Si hay duda, el que tiene más dificultad para maniobrar (RGT art. 103)."],
+ ["normas","Vas a entrar a un redondel. ¿Quién tiene prioridad?","Los que ya circulan dentro del redondel","Tú, porque vas entrando","El que va más rápido","El que va dentro tiene prioridad; tú cedes el paso y entras cuando haya espacio seguro (RGT art. 126)."],
+ ["normas","¿Cuál es la velocidad máxima dentro de un redondel?","30 km/h","50 km/h","20 km/h","Así lo fija el RGT art. 126. Dentro del redondel tampoco se cambia de carril ni se rebasa."],
+ ["normas","Vas a salir de un redondel por la primera salida. ¿En qué carril te colocas al entrar?","En el carril derecho","En el carril izquierdo","En cualquiera","Primera salida: carril derecho. Tercera salida o más: carril izquierdo (RGT art. 126)."],
+ ["normas","Un cruce tiene semáforo funcionando y también señal de ALTO. ¿Cuál obedeces?","El semáforo","La señal de ALTO","La que te convenga","El semáforo manda. El ALTO solo rige si el semáforo está apagado o fallando (RGT art. 205)."],
+ ["normas","Un agente de tránsito te da una indicación distinta a la del semáforo. ¿A quién haces caso?","Al agente","Al semáforo","A la señal pintada en el piso","Orden de prioridad: agente, señales temporales, semáforo, señales verticales y por último las pintadas (RGT art. 203).","Agente > semáforo > rótulo > pintura."],
+ ["normas","Estás en luz roja y quieres girar a la derecha. ¿Qué dice el reglamento?","Puedes girar tratándolo como un ALTO, si no hay señal que lo prohíba","Nunca se puede","Puedes girar sin detenerte","Te detienes, cedes el paso y giras si es seguro, salvo que una señal prohíba el giro en rojo (RGT art. 124)."],
+ ["normas","Al doblar a la izquierda, ¿a qué parte de la nueva calle debes entrar?","A la mitad derecha","A la mitad izquierda","A la que esté libre","Terminas el giro en tu carril, en la mitad derecha de la calle a la que entras (RGT art. 98)."],
+ ["normas","Para doblar a la derecha, ¿cómo te colocas?","Pegado a la derecha, sin abrirte hacia la izquierda","Abierto hacia el centro","Da igual","Para virar a la derecha no debes rebasar el eje de la vía y pones la direccional derecha (RGT art. 115)."],
+ ["normas","Vas a girar a la izquierda en una vía con carril central de giro. ¿Con cuánta anticipación pones la direccional?","Unos 50 metros antes","Justo al girar","No hace falta","Te ubicas en el carril izquierdo unos 100 m antes y pones la direccional 50 m antes (RGT art. 127)."],
+ ["normas","Tienes luz verde, pero del otro lado del cruce no hay espacio para tu carro. ¿Qué haces?","Esperas y no entras al cruce","Avanzas porque tienes verde","Pitas para que avancen","Prohibido entrar a una intersección, aun con verde, si vas a quedar bloqueándola (RGT art. 245)."],
+ ["normas","Vas a salir de un parqueo a la calle. ¿Quién tiene preferencia?","Los vehículos que ya van circulando","Tú, si pusiste la direccional","El que llegue primero","Al incorporarte cedes el paso a los que ya circulan (RGT art. 105)."],
+ ["normas","Se acerca una ambulancia con luces y sirena. ¿Qué haces?","Te detienes y le abres paso","Aceleras para no estorbar","Sigues igual","Los demás deben detenerse y maniobrar para dejarla pasar (RGT art. 125). No hacerlo es falta grave, $100."],
+ ["normas","Te encuentras con un entierro, una procesión o un desfile escolar. ¿Qué haces?","Les cedes el paso","Pitas para que se aparten","Los rebasas despacio","El reglamento manda cederles el paso (RGT art. 98)."],
+ ["normas","Un bus se detiene a dejar pasajeros. ¿Qué haces?","Disminuyes la velocidad y le dejas espacio","Lo rebasas rápido","Le pitas","Debes bajar la velocidad y dejar espacio para que suban y bajen (RGT art. 116)."],
+ ["normas","¿Qué tipo de manejo establece la ley como norma general?","Manejo a la defensiva","Manejo deportivo","Manejo libre","Manejar a la defensiva es anticipar los errores de los demás."],
+ ["normas","¿Qué significa la luz amarilla fija del semáforo?","Desacelerar para detenerte; si ya estás encima, terminar de cruzar","Acelerar para pasar","Seguir sin detenerse","Si estás muy cerca, evacúas el cruce sin exceder el límite y sin frenar de golpe (RGT art. 124)."],
+ ["normas","¿Qué significa la luz amarilla intermitente?","Avanzar con precaución","Alto total","Vía libre, sin cuidado","Intermitente amarilla = precaución.","Amarilla parpadea: cuidado. Roja parpadea: alto."],
+ ["normas","¿Qué significa la luz roja intermitente?","Detenerte por completo y avanzar cuando sea seguro","Avanzar con precaución","Que va a cambiar a verde","Funciona como una señal de ALTO.","Amarilla parpadea: cuidado. Roja parpadea: alto."],
+ ["normas","Se te pone la verde, pero un peatón todavía va a media calle. ¿Qué haces?","Lo dejas terminar de cruzar","Avanzas porque tienes verde","Le pitas","Si el peatón ya estaba en la calzada, debes permitirle terminar o regresar (RGT art. 124)."],
+ ["normas","¿Qué es una avenida?","Una vía que va de norte a sur","Una vía que va de oriente a poniente","Cualquier vía ancha","La calle es la que va de oriente a poniente (RGT art. 4)."],
+ ["normas","¿Qué es la calzada?","La parte de la vía para la circulación de vehículos","La parte elevada para peatones","La orilla entre acera y calle","La parte elevada para peatones es la acera (RGT art. 4)."],
+ ["normas","Según el VMT, ¿cuándo puede una moto circular entre carriles (tercer carril)?","Con tráfico lento o detenido y sin pasar de 25 km/h","Siempre que quepa","Nunca","Así lo explicó el Viceministerio de Transporte en 2026. Nunca por hombros, aceras ni sobre líneas amarillas continuas."],
+ // ---- Circulación, carriles, luces (en normas) ----
+ ["normas","Vas por una calle con dos carriles en tu mismo sentido. ¿Por cuál circulas normalmente?","Por el derecho","Por el izquierdo","Por el que quieras","Se conduce por el carril derecho; el izquierdo es para adelantar o si el derecho está obstruido (RGT art. 120)."],
+ ["normas","En vías rápidas de varios carriles, ¿por dónde van los vehículos lentos y pesados?","Estrictamente por el carril derecho","Por el izquierdo","Por el centro","Los lentos a la derecha; además deben ceder el paso a los más rápidos (RGT arts. 118 y 120)."],
+ ["normas","En curvas y cuestas donde no ves bien lo que viene, ¿por dónde manejas?","Por la derecha, cerca del borde","Por el centro","Por la izquierda","Así lo manda el RGT art. 99."],
+ ["normas","¿Por qué lado se adelanta a otro vehículo?","Por la izquierda","Por la derecha","Por el lado más libre","Se adelanta por la izquierda, con direccional, y se vuelve a la derecha con direccional (RGT art. 117)."],
+ ["normas","Antes de adelantar, además de los espejos, ¿qué debes revisar?","El punto ciego, volteando la cabeza","Nada más","La radio","El reglamento pide mirar espejos y voltear la cabeza para revisar el ángulo muerto (RGT art. 117)."],
+ ["normas","¿A cuántos vehículos puedes rebasar a la vez como máximo?","A dos","A tres","A los que quepan","No se rebasa a más de dos vehículos a la vez (RGT art. 117)."],
+ ["normas","Un carro se detuvo frente a un paso de peatones. ¿Puedes adelantarlo?","No, está prohibido","Sí, con cuidado","Sí, si pitas","Puede haber un peatón cruzando que no ves (RGT art. 117)."],
+ ["normas","¿Dónde está prohibido adelantar?","En curvas, puentes, bocacalles y tramos angostos","En rectas largas","En carreteras de dos carriles","Adelantar de forma temeraria es falta muy grave, $150 (RGT arts. 116 y 117)."],
+ ["normas","Otro carro te está adelantando. ¿Qué haces?","Mantienes tu derecha y no aceleras","Aceleras para que no te pase","Frenas de golpe","Acelerar cuando te rebasan es falta grave (RGT art. 109)."],
+ ["normas","En carretera y con buen clima, ¿qué distancia mínima dejas con el carro de adelante?","Unos 3 metros por cada 10 km/h","1 metro siempre","No hay regla","A 60 km/h serían unos 18 m. Con lluvia, el doble (RGT art. 121).","3 m por cada 10 km/h; con lluvia, el doble."],
+ ["normas","Con lluvia, ¿qué pasa con la distancia de seguridad?","Se duplica","Se reduce a la mitad","Queda igual","En condiciones adversas se toma el doble (RGT art. 121)."],
+ ["normas","En un embotellamiento, ¿qué distancia mínima dejas con el carro de adelante?","Un metro","Nada, pegado","Diez metros","En congestión, no menos de 1 m (RGT art. 121)."],
+ ["normas","Hay un embotellamiento y vas en carro. ¿Qué haces?","Haces fila como todos","Te metes por el hombro","Te pasas al carril contrario","No respetar la fila es falta grave, $100."],
+ ["normas","¿Desde cuándo debes llevar las luces encendidas?","Desde media hora antes de anochecer hasta media hora después de amanecer","Solo cuando ya está oscuro","Solo en carretera","También de día si hay lluvia, niebla, humo o polvo (RGT arts. 123 y 199)."],
+ ["normas","Llueve fuerte a mediodía. ¿Qué haces con las luces?","Las enciendes","Las dejas apagadas porque es de día","Pones las altas","Se usan siempre que la visibilidad baja, a cualquier hora (RGT art. 199)."],
+ ["normas","¿Dónde se usan las luces altas?","Solo en carretera, si no viene nadie de frente ni vas detrás de otro","En la ciudad de noche","Siempre","En la ciudad van bajas. Altas en la ciudad es falta leve, $50 (RGT art. 123)."],
+ ["normas","¿Cuándo debe una moto llevar las luces encendidas?","Siempre, también de día","Solo de noche","Solo con lluvia","Las motos circulan siempre con luces (RGT arts. 128 y 198)."],
+ ["normas","¿Puedes usar el pito dentro de la ciudad para anunciar que pasas?","No: en poblaciones se suprime su uso","Sí, siempre","Sí, en los cruces","En poblaciones no se usa para anunciar el paso. Tampoco a menos de 100 m de hospitales, iglesias y escuelas (RGT arts. 116 y 239)."],
+ ["normas","¿Puedes pitarle al carro de adelante para que arranque en el semáforo?","No, está prohibido","Sí, si se tarda","Sí, una vez","Prohibido usar el pito para apresurar a otros en semáforos o señales (RGT art. 239)."],
+ ["normas","¿Cuándo está permitido ir en reversa?","Solo cuando no puedes avanzar, y el tramo mínimo necesario","Siempre que quieras","Nunca","Prohibido retroceder en vías de mucho tránsito (RGT arts. 108 y 116)."],
+ ["normas","¿Dónde está prohibido dar vuelta en U?","Donde hay línea amarilla continua o no puedes ver si viene alguien","En cualquier calle urbana","Solo en autopistas","Tampoco en carriles centrales de giro. Hacerla donde no se permite es falta leve, $50 (RGT arts. 107 y 127)."],
+ // ---- Estacionar (en normas) ----
+ ["normas","Te estacionas en una bajada. ¿Hacia dónde giras las ruedas delanteras?","Hacia la cuneta","Hacia afuera de la cuneta","Rectas","En bajada, hacia la cuneta; en subida, hacia afuera. Siempre con freno de mano (RGT arts. 98 y 138).","Bajada: hacia la acera. Subida: hacia la calle."],
+ ["normas","Te estacionas en una subida. ¿Hacia dónde giras las ruedas delanteras?","Hacia afuera de la cuneta","Hacia la cuneta","Rectas y en neutro","Con freno de mano y el carro engranado.","Bajada: hacia la acera. Subida: hacia la calle."],
+ ["normas","En zona urbana, ¿a qué distancia máxima de la acera deben quedar las llantas al estacionarte?","30 centímetros","Un metro","50 centímetros","Estacionarte lejos de la cuneta es falta leve, $50."],
+ ["normas","¿A qué distancia mínima de una esquina o de un hidrante te puedes estacionar?","10 metros","2 metros","50 metros","Más de 10 m de esquinas e hidrantes (RGT arts. 116 y 138)."],
+ ["normas","¿A qué distancia mínima de un paso de peatones te puedes estacionar?","1 metro","10 centímetros","20 metros","No a menos de 1 m antes ni después del paso peatonal (RGT art. 138)."],
+ ["normas","¿De qué lado de la calle te estacionas normalmente?","Del lado derecho, en el sentido del tránsito","Del lado izquierdo","Del que haya espacio, en cualquier sentido","Del lado izquierdo solo si una señal lo autoriza (RGT arts. 139 y 143)."],
+ ["normas","¿Dónde está prohibido estacionar?","En curvas, puentes, pendientes fuertes, aceras y frente a entradas","En calles rectas","Frente a tu casa","También en doble fila y frente a escuelas, hospitales y garajes (RGT arts. 138, 139 y 141)."],
+ ["normas","¿Qué significa una franja amarilla pintada en el borde de la acera?","Prohibido estacionar","Estacionamiento para motos","Zona de carga libre","Salvo que una señal limite la prohibición a cierto horario (RGT art. 138)."],
+ ["normas","Se te descompone el carro en carretera. ¿Dónde lo dejas?","A la derecha, sobre el hombro, con intermitentes o triángulos","En el carril donde quedó","En el centro de la vía","De noche, en curva o con poca visibilidad, señalízalo con anticipación (RGT art. 192)."],
+ // ---- Peatones y pasajeros ----
+ ["peatones","¿Quién tiene en todo momento el derecho de paso en la vía pública?","El peatón","El conductor más rápido","El transporte público","Siempre atendiendo la señalización (RGT art. 93). No cederle el paso es falta grave, $100."],
+ ["peatones","En carretera, sin acera, ¿por qué lado debe caminar un peatón?","Por la izquierda, según su dirección","Por la derecha","Por el centro","Así ve venir de frente a los carros (RGT art. 97)."],
+ ["peatones","En zona urbana, ¿por dónde deben cruzar la calle los peatones?","Por las esquinas o los pasos peatonales","Por donde quieran","Por la mitad de la cuadra","Y si hay pasarela, por la pasarela (RGT art. 96)."],
+ ["peatones","Un peatón cruza por un lugar no autorizado y ocurre un accidente. ¿Qué presume el reglamento?","Que el peatón tiene la culpa","Que el conductor tiene la culpa siempre","Que nadie tiene la culpa","Se presume la culpabilidad del peatón que cruza en lugar no autorizado (RGT art. 178). Igual debes manejar con precaución."],
+ ["peatones","Al bajar de un bus, ¿cómo cruzas la calle?","Esperas que el bus se vaya y nunca cruzas por delante","Por delante del bus enseguida","Por detrás mientras está parado","Cruzar por delante te oculta de los carros (RGT art. 95)."],
+ ["peatones","Vas a girar y un peatón está cruzando la calle a la que entras. ¿Quién pasa?","El peatón","Tú, porque ya ibas girando","El que llegó primero","Debes cederle el paso a los peatones en la calzada de origen y de destino (RGT art. 124)."],
+ ["peatones","Pasas frente a una escuela a la hora de entrada o salida. ¿A qué velocidad?","10 km/h, o te detienes si hace falta","30 km/h","La normal de la zona","Lo mismo frente a mercados y centros de espectáculos (RGT art. 146)."],
+ ["peatones","¿Pueden los niños menores de 7 años andar solos por la calle?","No, deben ir acompañados de un adulto","Sí","Solo de día","RGT art. 191."],
+ ["peatones","¿Se puede subir o bajar de un vehículo en movimiento?","No, está prohibido","Sí, si va despacio","Solo en buses","Tampoco viajar en estribos o parrillas (RGT art. 95)."],
+ ["peatones","¿Puede ir un pasajero sentado a la izquierda del conductor?","No, está prohibido","Sí, si cabe","Solo en distancias cortas","Más de una persona en el asiento del conductor es falta grave, $100."],
+ ["peatones","¿Cuántas personas pueden ir como máximo en una moto de dos ruedas?","Dos, si tiene asiento trasero","Tres","Las que quepan","Y los dos con casco bien sujeto (RGT art. 128)."],
+ ["peatones","¿Quién debe usar casco en una moto?","El conductor y su acompañante","Solo el conductor","Solo en carretera","RGT art. 128. Andar sin casco es falta muy grave, $150, según la reforma."],
+ ["peatones","¿Puede un motociclista llevar paquetes que le impidan agarrar el timón con las dos manos?","No, está prohibido","Sí, si son pequeños","Sí, en distancias cortas","Debe conducir con libertad de movimiento y las dos manos en el manubrio (RGT art. 128)."],
+ ["peatones","¿Por dónde deben circular las bicicletas?","Por la derecha, lo más cerca de la orilla","Por el centro","Por la acera","Y en fila, una tras otra (RGT art. 129)."],
+ ["peatones","¿Pueden las bicicletas circular por carreteras de 60 km/h o más?","No, salvo eventos autorizados","Sí, siempre","Solo de día","RGT art. 129."],
+ ["peatones","¿Desde qué edad se puede conducir una bicicleta en la vía pública?","Desde los 10 años","Desde los 5 años","Desde los 18 años","Prohibido a menores de 10 años (RGT art. 129)."],
+ ["peatones","¿Quiénes deben usar el cinturón de seguridad?","El conductor y los acompañantes","Solo el conductor","Nadie, es opcional","LTT art. 86. No usarlo es falta grave, $100."],
+ ["peatones","¿Cómo deben viajar los niños menores de 2 años o de hasta 15 kg?","En silla de seguridad sujeta con cinturones","En brazos de un adulto","En el asiento delantero","RGT art. 183. No usar la silla es falta muy grave, $150."],
+ ["peatones","En un pick-up familiar, ¿cuántas personas pueden ir atrás como máximo?","Ocho adultos y cuatro menores","Cuatro adultos","Las que quepan","Sin pasar la capacidad y sin nadie sentado en los laterales."],
+ ["peatones","¿Cuántos pasajeros puede llevar como máximo un camión de carga?","Dos, dentro de la cabina","Los que quepan atrás","Cinco","Nunca en la parte de carga."],
+ ["peatones","¿Quién debe ceder el paso: una carreta de tracción animal o un carro?","La carreta","El carro","El que llegue primero","Los de tracción humana o animal siempre ceden el paso a los automotores (RGT art. 130)."],
+ // ---- El carro y sus papeles ----
+ ["carro","¿Qué requisitos debe cumplir un carro para circular?","Inscrito, con tarjeta de circulación, placas, seguro y revisión al día","Solo tener placas","Solo tener seguro","RGT art. 119."],
+ ["carro","¿Qué documentos debes llevar siempre al manejar?","Licencia original, tarjeta de circulación y seguro","Solo el DUI","Una copia de la licencia","La licencia debe ser la original (RGT art. 164). No portarla es falta leve, $50."],
+ ["carro","¿En qué mes se renueva la tarjeta de circulación de un propietario individual?","En el mes de su cumpleaños","En enero","En diciembre","Se renueva cada año con el seguro vigente y la revisión (RGT art. 21)."],
+ ["carro","Tienes multas pendientes. ¿Puedes renovar la tarjeta de circulación?","No, primero debes pagarlas","Sí, sin problema","Sí, pagando un recargo","La tarjeta solo se renueva previo pago de la multa (LTT art. 117)."],
+ ["carro","Te ponen una esquela y no estás de acuerdo. ¿En cuánto tiempo puedes presentar tu defensa?","5 días hábiles","Un año","24 horas","Ante la Unidad de Procedimientos Legales de Tránsito (LTT art. 119)."],
+ ["carro","Antes de comprar un carro usado, ¿qué debes revisar en el registro?","Que no tenga multas pendientes","El color original","Nada","La ley pide verificarlo antes de comprar (LTT art. 117)."],
+ ["carro","¿Cada cuánto, como mínimo, pasa la revisión técnica un carro particular?","Una vez al año","Cada dos años","Cada cinco años","Buses y carga pesada la pasan dos veces al año (RGT art. 83)."],
+ ["carro","¿Qué cubre el seguro obligatorio?","Los daños a terceros en accidentes","Los daños a tu propio carro","El robo del carro","Es de responsabilidad civil (RGT art. 65). La póliza dura un año."],
+ ["carro","¿Qué letra llevan las placas de un carro particular?","P","A","N","A es alquiler, N vehículos del Estado, PNC policía, M motos (RGT art. 34)."],
+ ["carro","¿Qué letra llevan las placas de un taxi?","A","T","P","A de alquiler (RGT art. 34)."],
+ ["carro","¿Cuántas placas lleva un carro y cuántas una moto?","Carro dos, moto una atrás","Las dos llevan dos","Carro una, moto una","RGT art. 27."],
+ ["carro","¿A qué distancia mínima se tiene que oír el pito?","100 metros","50 metros","25 metros","Las placas deben distinguirse a 25 m (RGT arts. 33 y 41)."],
+ ["carro","¿Cuál es la profundidad mínima de la ranura de las llantas de un carro particular?","2 milímetros","1 milímetro","5 milímetros","En transporte público y carga, 4 mm (RGT art. 41). Llantas lisas: falta leve, $50."],
+ ["carro","¿Qué espejo retrovisor exterior es obligatorio?","El izquierdo","El derecho","Ninguno","El carro lleva espejo interior y dos exteriores; el izquierdo es el obligatorio (RGT art. 41)."],
+ ["carro","¿De qué color son las luces de retroceso?","Blancas","Rojas","Amarillas","Se encienden solas con la reversa. La luz de la placa también es blanca (RGT arts. 41 y 115)."],
+ ["carro","¿Qué hacen las luces traseras al frenar?","Se encienden con un rojo más intenso","Se apagan","Parpadean","Sin luces de freno: falta grave, $100."],
+ ["carro","Vas a detenerte en la orilla. ¿Cómo avisas a los de atrás?","Presionando suave varias veces el freno y luego poniendo intermitentes","Sacando la mano","Con el pito","Así lo indica el RGT art. 115."],
+ ["carro","¿Cuántas luces de niebla puede llevar un carro como máximo?","Cuatro","Dos","Seis","A no más de 75 cm de altura (RGT art. 41)."],
+ ["carro","¿En qué pendiente debe sostener el carro el freno de mano?","18%","5%","50%","Cargado o vacío (RGT art. 41)."],
+ ["carro","¿Qué equipo de seguridad es obligatorio llevar en el carro?","Extintor y triángulos reflectivos (o intermitentes)","Solo una linterna","Nada","RGT art. 188. También llanta de repuesto con su herramienta."],
+ ["carro","¿Cuánto polarizado se permite en el parabrisas delantero?","No más del 35%","Totalmente oscuro","Ninguno, debe ser transparente","Los laterales y traseros pueden ser distintos, pero nunca reflejantes (RGT art. 186)."],
+ ["carro","Estás echando gasolina. ¿Qué haces con el motor?","Lo apagas","Lo dejas encendido","Da igual","RGT art. 200. También en túneles o lugares cerrados si estás detenido."],
+ ["carro","Se te pincha una llanta. ¿Qué haces primero?","Te orillas en lugar plano, pones intermitentes y freno de mano","Sacas el gato","Aflojas las tuercas","Luego colocas el triángulo detrás del carro."],
+ ["carro","Al cambiar una llanta, ¿cuándo aflojas las tuercas?","Con el carro todavía en el suelo","Con el carro ya levantado","Da igual","Con la llanta en el suelo no gira mientras aflojas."],
+ ["carro","Después de bajar el carro, ¿cómo aprietas las tuercas?","En forma de cruz","En círculo","Solo las de arriba","En cruz la llanta queda pareja."],
+ ["carro","Antes de salir, ¿qué líquidos revisas?","Aceite, líquido de frenos y refrigerante","Solo la gasolina","Solo el agua del limpiaparabrisas","También aire de llantas, luces y batería. El reglamento pide revisar frenos y dirección (RGT art. 116)."],
+ ["carro","¿Cuál es el orden correcto antes de arrancar?","Asiento y espejos, cinturón, y luego arrancar","Arrancar, cinturón y espejos","Ajustar todo mientras manejas","Todo se ajusta con el carro detenido."],
+ ["carro","¿Puedes prestarle tu carro a alguien sin licencia?","No, está prohibido","Sí, si es familiar","Sí, en distancias cortas","Si lo agarran, pueden retirar el carro de circulación (RGT art. 166)."],
+ // ---- Velocidad, alcohol y licencia ----
+ ["seguridad","Sin señal que diga otra cosa, ¿cuál es la velocidad máxima de un carro en ciudad?","50 km/h","80 km/h","30 km/h","Siempre manda la señal que haya (RGT art. 145). Exceder el límite: falta muy grave, $150."],
+ ["seguridad","¿Velocidad máxima al pasar bocacalles, doblar esquinas y en cruces?","20 km/h","50 km/h","40 km/h","Para camiones y buses, 10 km/h (RGT art. 145)."],
+ ["seguridad","En carretera, fuera de poblaciones y en recta, ¿velocidad máxima de un carro?","90 km/h","120 km/h","70 km/h","En curva, 50 km/h. Algunos tramos señalizados permiten más (RGT art. 145)."],
+ ["seguridad","En carretera con curvas, ¿velocidad máxima de un carro?","50 km/h","90 km/h","70 km/h","RGT art. 145."],
+ ["seguridad","¿Velocidad máxima de camiones y buses en ciudad?","40 km/h","60 km/h","50 km/h","En carretera recta, 70 km/h (RGT art. 145)."],
+ ["seguridad","¿Puedes manejar demasiado despacio?","No, si impides la circulación normal","Sí, siempre es más seguro","Sí, en el carril izquierdo","RGT art. 148."],
+ ["seguridad","¿Cuánto alcohol puedes tomar antes de manejar?","Nada: el Gobierno pide tolerancia cero","Una cerveza","Dos copas","Lo más seguro es no tomar nada. Manejar bajo efectos del alcohol: $150, licencia suspendida y proceso judicial."],
+ ["seguridad","Según el reglamento, ¿desde qué concentración de alcohol en sangre se considera preebriedad?","0.05%","0.50%","0.01%","Menos de 0.05% es sobriedad; de 0.05% a 0.10%, preebriedad; más de 0.10%, ebriedad (RGT art. 171)."],
+ ["seguridad","¿Qué pasa si te niegas a la prueba de alcohol?","Se presume que estás intoxicado","Nada, es voluntaria","Te ponen una advertencia","RGT art. 154. Negarse también es falta muy grave, $150."],
+ ["seguridad","¿Qué puedes hacer con el celular mientras manejas?","Nada, no debes manipularlo","Contestar llamadas","Mandar mensajes cortos","Manipular el celular al manejar es falta muy grave, $150."],
+ ["seguridad","Tienes un accidente con heridos. ¿Qué haces?","Te quedas, avisas a la PNC y auxilias a los heridos","Te vas si no fue tu culpa","Mueves el carro y te vas","RGT art. 176. Huir del lugar es falta muy grave, $150."],
+ ["seguridad","Después de un choque, ¿cuándo puedes mover los carros?","Cuando llegue la autoridad, salvo que estorben o sea leve","Inmediatamente","Nunca","No se mueven hasta que la autoridad tome los datos, salvo que interrumpan el tránsito (RGT art. 176)."],
+ ["seguridad","¿Cuánto dura el permiso de aprendizaje?","90 días","Un año","Una semana","RGT art. 153."],
+ ["seguridad","¿Qué edad mínima necesitas para la licencia particular?","18 años","16 años","21 años","Para la juvenil, 15 años (RGT art. 153)."],
+ ["seguridad","Mientras aprendes, ¿qué debe llevar el carro?","Un rótulo o banderín con la letra A","Nada especial","Una calcomanía de la escuela","RGT art. 153. Y vas con un instructor con licencia igual o superior."],
+ ["seguridad","¿Quién puede acompañarte mientras practicas con permiso de aprendizaje?","Un instructor con licencia del mismo tipo o superior","Cualquier amigo","Nadie, puedes ir solo","El instructor responde por tu aprendizaje (RGT art. 153)."],
+ ["seguridad","¿Cuántos puntos suma a tu licencia una falta muy grave?","6","1","3","Leve 1 punto, grave 3, muy grave 6 (reforma de 2023).","1 · 3 · 6"],
+ ["seguridad","¿Cuántos puntos suma una falta grave?","3","1","6","Leve 1, grave 3, muy grave 6.","1 · 3 · 6"],
+ ["seguridad","¿Con cuántos puntos se suspende una licencia particular?","Al pasar de 15 puntos","Al pasar de 5 puntos","Al pasar de 30 puntos","La primera suspensión es de al menos 2 años (reforma de 2023)."],
+ ["seguridad","¿Cuántas preguntas tiene el examen teórico del Viceministerio de Transporte?","30","100","10","En 2025 se redujo a 30. En las escuelas de manejo el examen es de 50."],
+ ["seguridad","En el examen práctico, ¿qué te reprueba de inmediato?","Pasar un ALTO, ir en sentido contrario o una falta muy grave","Usar la direccional","Ir despacio","Una falta muy grave de la tabla de multas reprueba automáticamente."]
+];
+
+/* Multas (montos de la reforma; notas de prensa 2026) */
+const FINES=[
+ ["Dar vuelta en U donde no está permitido","leve"],["Rebasar sin avisar con la direccional","leve"],["No usar las direccionales","leve"],["No llevar la licencia o la tarjeta de circulación","leve"],["Andar con documentos vencidos","leve"],["Placas que no se ven bien","leve"],["Estacionarse lejos de la cuneta o en sentido contrario","leve"],["Llantas lisas o en mal estado","leve"],["Manejar con luces altas en la ciudad","leve"],["Escape con ruido excesivo","leve"],["Tirar basura desde el carro","leve"],["Anuncios que tapan la visibilidad del conductor","leve"],
+ ["No usar el cinturón de seguridad","grave"],["Rebasar la doble línea amarilla","grave"],["No ceder el paso a peatones o ciclistas","grave"],["No ceder el paso a una ambulancia","grave"],["Estacionarse en doble fila","grave"],["Estacionarse en una curva o tramo angosto","grave"],["Manejar en zigzag","grave"],["No hacer fila en un embotellamiento","grave"],["Subir o bajar pasajeros en una esquina","grave"],["Desobedecer a un agente de tránsito","grave"],["Andar sin luces de freno o sin espejos","grave"],["Más de una persona en el asiento del conductor","grave"],
+ ["Pasarse la luz roja","mgrave"],["No respetar la señal de ALTO o ceda el paso","mgrave"],["Manejar bajo efectos del alcohol","mgrave"],["Negarse a la prueba de alcohol","mgrave"],["Usar el celular mientras manejas","mgrave"],["Exceso de velocidad","mgrave"],["Manejar en sentido contrario","mgrave"],["Hacer piques o disputarse la vía","mgrave"],["Irse del lugar de un accidente","mgrave"],["Manejar moto sin casco","mgrave"],["Niños sin silla de seguridad","mgrave"],["Estacionarse en una parada de bus","mgrave"],["Estacionarse frente a la entrada de un hospital o banco","mgrave"],["Frenos en mal estado","mgrave"],["Manejar con licencia suspendida","mgrave"],["Intentar sobornar a un agente","mgrave"]
+];
+const CAT={leve:["Leve","$50","Leve: papeles y estado del carro."],grave:["Grave","$100","Grave: maniobras que estorban o arriesgan a otros."],mgrave:["Muy grave","$150","Muy grave: lo que pone vidas en peligro."]};
+const TOPICS={senales:"Señales",normas:"Reglas de circulación",peatones:"Peatones, pasajeros y motos",carro:"El carro y sus papeles",multas:"Multas",seguridad:"Velocidad, alcohol y licencia"};
+
+/* ================= Lecciones (modo Aprender) ================= */
+const LESSONS=[
+ {id:"pref",t:"Quién pasa primero",topic:"normas",pts:[
+  ["<b>ALTO</b> = detención total, aunque no venga nadie. Luego cedes el paso.","art. 124"],
+  ["<b>Ceda el paso</b> = bajas la velocidad y te detienes solo si viene alguien cerca.","art. 124"],
+  ["Entras a una vía <b>principal</b>: cedes a todos los que van por ella. La <b>pavimentada</b> tiene prioridad sobre la de tierra.","arts. 98 y 125"],
+  ["Ciudad sin señales: la <b>calle</b> (oriente-poniente) tiene preferencia sobre la <b>avenida</b> (norte-sur).","art. 98"],
+  ["Carreteras del mismo tipo sin señales: cedes al que viene por tu <b>derecha</b>.","art. 125"],
+  ["Dos de frente doblan a la misma calle: pasa primero <b>el que dobla a su derecha</b>.","art. 98"],
+  ["Tramo angosto: pasa <b>el que entró primero</b>.","art. 103"],
+  ["<b>Redondel</b>: tiene prioridad el que ya va adentro. Máximo 30 km/h, sin cambiar de carril ni rebasar.","art. 126"],
+  ["Primero el <b>tren</b>, luego <b>emergencias</b> con sirena; también cedes a entierros, procesiones y desfiles escolares.","arts. 98 y 125"]]},
+ {id:"sen",t:"Semáforo, agentes y señales",topic:"senales",pts:[
+  ["Orden de mando: <b>agente</b> → señales temporales → <b>semáforo</b> → rótulos → pintura en el piso.","art. 203"],
+  ["Semáforo y ALTO en el mismo cruce: manda el <b>semáforo</b>; el ALTO solo si está apagado.","art. 205"],
+  ["<b>Amarilla fija</b>: desaceleras; si ya estás encima, terminas de cruzar sin acelerar de más.","art. 124"],
+  ["<b>Amarilla intermitente</b>: precaución. <b>Roja intermitente</b>: como un ALTO.",""],
+  ["<b>Rojo y giro a la derecha</b>: se permite como un ALTO, salvo señal que lo prohíba.","art. 124"],
+  ["Agente con los <b>dos brazos extendidos</b>: paro general, todos se detienen.","art. 149"],
+  ["Formas: <b>octágono</b> = ALTO; <b>triángulo invertido</b> = ceda; <b>rombo amarillo</b> = peligro; <b>círculo rojo</b> = prohibido; <b>círculo azul</b> = obligatorio; <b>naranja</b> = obras.",""]]},
+ {id:"vel",t:"Velocidades",topic:"seguridad",pts:[
+  ["Carro en <b>ciudad</b>: 50 km/h si no hay señal.","art. 145"],
+  ["Bocacalles, esquinas y cruces: <b>20 km/h</b> (camiones y buses, 10).","art. 145"],
+  ["<b>Carretera recta</b>: 90 km/h. <b>Carretera en curva</b>: 50 km/h.","art. 145"],
+  ["Camiones y buses: 40 en ciudad y 70 en carretera recta.","art. 145"],
+  ["Frente a <b>escuelas</b>, mercados y espectáculos a la hora de entrada o salida: <b>10 km/h</b>.","art. 146"],
+  ["<b>Redondel</b>: 30 km/h.","art. 126"],
+  ["La señal siempre manda. Exceder el límite es <b>falta muy grave, $150</b>.",""]]},
+ {id:"carr",t:"Carriles, adelantar y distancia",topic:"normas",pts:[
+  ["Se maneja por el carril <b>derecho</b>; el izquierdo es para adelantar.","art. 120"],
+  ["Adelantas por la <b>izquierda</b>: espejos, <b>voltear la cabeza</b> (punto ciego), direccional, y vuelves con direccional.","art. 117"],
+  ["Nunca adelantas en <b>curvas, puentes, bocacalles</b> o tramos angostos, ni a un carro detenido frente a un paso de peatones.","arts. 116 y 117"],
+  ["Máximo <b>dos vehículos</b> a la vez.","art. 117"],
+  ["Si te adelantan: <b>mantienes la derecha y no aceleras</b>.","art. 109"],
+  ["Distancia: <b>3 m por cada 10 km/h</b>; con lluvia, el doble; en embotellamiento, mínimo 1 m.","art. 121"],
+  ["Carril central de giro: te colocas 100 m antes y pones la direccional <b>50 m antes</b>.","art. 127"]]},
+ {id:"est",t:"Estacionar",topic:"normas",pts:[
+  ["<b>Bajada</b>: ruedas hacia la cuneta. <b>Subida</b>: hacia afuera. Siempre freno de mano.","art. 98"],
+  ["Máximo <b>30 cm</b> de la acera, del lado <b>derecho</b> y en el sentido del tránsito.","art. 143"],
+  ["Más de <b>10 m</b> de esquinas e hidrantes; más de <b>1 m</b> de pasos peatonales.","art. 138"],
+  ["Prohibido en <b>aceras, curvas, puentes, pendientes fuertes, doble fila</b> y frente a entradas de escuelas, hospitales y garajes.","arts. 138, 139 y 141"],
+  ["Franja <b>amarilla</b> en el borde = prohibido estacionar.","art. 138"],
+  ["Descompuesto en carretera: a la derecha sobre el hombro, con <b>intermitentes o triángulos</b>.","art. 192"]]},
+ {id:"luz",t:"Luces y pito",topic:"normas",pts:[
+  ["Luces encendidas desde <b>media hora antes de anochecer</b> hasta media hora después de amanecer, y siempre que haya lluvia, niebla o humo.","arts. 123 y 199"],
+  ["<b>Bajas</b> en la ciudad; <b>altas</b> solo en carretera si no viene nadie ni vas detrás de otro.","art. 123"],
+  ["Las <b>motos</b> siempre con luces, también de día.","art. 198"],
+  ["Para detenerte: frenadas suaves para avisar y luego <b>intermitentes</b>.","art. 115"],
+  ["<b>Pito</b>: no se usa en poblaciones para anunciar que pasas, ni para apurar en semáforos, ni a menos de 100 m de hospitales, iglesias y escuelas.","arts. 116 y 239"]]},
+ {id:"pea",t:"Peatones, ciclistas y motos",topic:"peatones",pts:[
+  ["El <b>peatón</b> siempre tiene derecho de paso. Si ya va a media calle cuando se pone verde, lo dejas terminar.","arts. 93 y 124"],
+  ["Peatón en carretera sin acera: camina por la <b>izquierda</b>.","art. 97"],
+  ["Al bajar del bus: esperas que se vaya y <b>nunca cruzas por delante</b>.","art. 95"],
+  ["Niños menores de <b>7 años</b> no andan solos; menores de 2 años o hasta 15 kg van en <b>silla</b>.","arts. 183 y 191"],
+  ["Moto: <b>casco</b> conductor y acompañante, máximo <b>2 personas</b>, las dos manos en el manubrio.","art. 128"],
+  ["Bicicleta: por la derecha y en fila; no en aceras ni en vías de 60 km/h o más; desde los <b>10 años</b>.","art. 129"]]},
+ {id:"mul",t:"Multas y puntos",topic:"multas",pts:[
+  ["<b>Leve $50</b>: papeles y estado del carro (licencia, placas, llantas lisas, luces altas en ciudad, vuelta en U prohibida).",""],
+  ["<b>Grave $100</b>: maniobras que estorban (cinturón, doble línea amarilla, no ceder el paso, doble fila, zigzag).",""],
+  ["<b>Muy grave $150</b>: lo que pone vidas en peligro (alcohol, rojo, ALTO, velocidad, celular, casco, huir de un accidente).",""],
+  ["Puntos: leve <b>1</b>, grave <b>3</b>, muy grave <b>6</b>. La licencia particular se suspende al pasar de <b>15</b>.","reforma 2023"],
+  ["Con multas pendientes <b>no renuevas</b> la tarjeta de circulación. Para defenderte de una esquela tienes <b>5 días hábiles</b>.","LTT arts. 117 y 119"]]},
+ {id:"lic",t:"Licencia, alcohol y accidentes",topic:"seguridad",pts:[
+  ["Permiso de aprendizaje: <b>90 días</b>. Edad: 15 años juvenil y <b>18 particular</b>.","art. 153"],
+  ["Mientras aprendes: banderín con la letra <b>A</b> e instructor con licencia igual o superior.","art. 153"],
+  ["Siempre llevas la licencia <b>original</b>, la tarjeta de circulación y el seguro.","art. 164"],
+  ["Alcohol: el reglamento considera preebriedad desde <b>0.05%</b>, pero el Gobierno pide <b>tolerancia cero</b>. Negarte a la prueba = se presume que estás intoxicado.","arts. 154 y 171"],
+  ["Accidente: te quedas, <b>avisas a la PNC</b>, auxilias a los heridos y no mueves los carros hasta que llegue la autoridad, salvo que estorben.","art. 176"],
+  ["Equipo obligatorio: <b>extintor</b>, triángulos y llanta de repuesto. Parabrisas con máximo <b>35%</b> de polarizado.","arts. 186 y 188"]]}
+];
+
+/* ================= Examen práctico (listas) ================= */
+const PRACTICAL=[
+ {id:"antes",t:"Antes de arrancar",items:["Rodear el carro: llantas, luces y que no haya nada debajo","Revisar aceite, líquido de frenos y refrigerante","Ajustar el asiento para pisar el clutch a fondo","Ajustar espejo interior y los dos exteriores","Ponerte el cinturón","Verificar que la palanca está en neutro y el freno de mano puesto","Encender el carro y revisar los testigos del tablero"]},
+ {id:"pend",t:"Arranque en pendiente",items:["Freno de mano puesto, clutch a fondo, meter primera","Soltar el clutch despacio hasta que el motor baje de revoluciones y el carro tiemble un poco: ese es el punto","Dejar el pie quieto en ese punto","Dar un poco de acelerador","Quitar el freno de mano","Cuando avance, mantener el pie quieto un segundo o dos","Terminar de soltar el clutch poco a poco, nunca de golpe"]},
+ {id:"llanta",t:"Cambiar una llanta",items:["Orillarte en terreno plano y seguro","Poner intermitentes, freno de mano y dejar el carro engranado","Colocar el triángulo detrás del carro","Sacar la llanta de repuesto y la herramienta","Aflojar un poco las tuercas en cruz, con el carro en el suelo","Levantar el carro con el gato en el punto indicado","Quitar tuercas, cambiar la llanta y poner las tuercas a mano","Bajar el carro y apretar en cruz","Guardar todo y revisar el aire de la repuesto"]},
+ {id:"estac",t:"Estacionarse",items:["Revisar espejos y poner la direccional","Acercarte a no más de 30 cm de la acera","En bajada, ruedas hacia la cuneta","En subida, ruedas hacia afuera","Freno de mano y carro engranado","Revisar que no estás a menos de 10 m de una esquina ni frente a una entrada"]},
+ {id:"errores",t:"Errores que te reprueban",items:["No hacer alto total en un ALTO","Pasarse un semáforo en rojo","Ir en sentido contrario","No ceder el paso a un peatón","Exceder el límite de velocidad","Subirse a la acera o tomar mal una curva","No usar el cinturón"]}
+];
+
+/* ================= Construir banco ================= */
+const BANK=[];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pickOther=(pool,n,ex)=>shuffle(pool.filter(x=>x!==ex)).slice(0,n);
+SIGNS.forEach(([n,s,d,g,txt],i)=>{
+  const same=SIGNS.filter(x=>x[3]===g), pool=same.length>=4?same:SIGNS;
+  if(txt){ // el nombre viene escrito: preguntar qué hacer
+    BANK.push({id:"s"+i,t:"senales",q:"¿Qué debes hacer al ver esta señal?",sign:s,name:n,build:()=>({opts:[d,...pickOther(pool.map(x=>x[2]),2,d)],ok:d}),ex:`Es la señal «${n}».`});
+  } else {
+    BANK.push({id:"s"+i,t:"senales",q:"¿Qué significa esta señal?",sign:s,name:n,build:()=>({opts:[n,...pickOther(pool.map(x=>x[0]),2,n)],ok:n}),ex:d});
+  }
+});
+[["sf1","¿Qué forma tiene la señal de ceda el paso?","Triángulo con la punta hacia abajo","Octágono","Círculo","Blanca con borde rojo. El octágono es solo para ALTO."],
+ ["sf2","Una señal amarilla en forma de rombo, ¿qué tipo de señal es?","Preventiva: avisa un peligro adelante","Reglamentaria","Informativa","Rombo amarillo = preventiva. Rojo y blanco = reglamentaria. Azul o verde = informativa. Naranja = obras."],
+ ["sf3","¿Qué indica un círculo con borde rojo y una barra cruzada?","Una prohibición","Una obligación","Un servicio cercano","El círculo azul, en cambio, indica algo obligatorio."],
+ ["sf4","¿De qué color son las señales de obras en la vía?","Naranja","Amarillo","Rojo","Son temporales. De noche se marcan con lámparas rojas (RGT art. 196)."],
+ ["sf5","¿Qué indican las señales verdes con letras blancas?","Destinos y distancias","Prohibiciones","Peligros","Las azules indican servicios, como hospital o gasolinera."]
+].forEach(([id,q,ok,w1,w2,ex])=>BANK.push({id,t:"senales",q,build:()=>({opts:[ok,w1,w2],ok}),ex}));
+Q.forEach(([t,q,ok,w1,w2,ex,tr],i)=>BANK.push({id:"q"+i,t,q,build:()=>({opts:[ok,w1,w2],ok}),ex,tr}));
+FINES.forEach(([c,k],i)=>{const lab=k2=>`${CAT[k2][0]} · ${CAT[k2][1]}`;BANK.push({id:"m"+i,t:"multas",q:`¿Qué tipo de falta es: ${c.toLowerCase()}?`,fixed:true,build:()=>({opts:[lab("leve"),lab("grave"),lab("mgrave")],ok:lab(k)}),ex:`Es falta ${CAT[k][0].toLowerCase()}, de ${CAT[k][1]}.`,tr:CAT[k][2]});});
+
+/* ================= Estado y almacenamiento ================= */
+const KEY="licenciaSV.v2";
+const blank=()=>({box:{},days:[],exams:[],topic:{},voice:false,auto:false,checks:{},learned:{}});
+let S=blank();
+try{const old=localStorage.getItem("licenciaSV.v1");const raw=localStorage.getItem(KEY);
+  if(raw)S=Object.assign(blank(),JSON.parse(raw));
+  else if(old){const o=JSON.parse(old);S.box=o.box||{};S.days=o.days||[];if(o.last!=null)S.exams=[{d:new Date().toISOString().slice(0,10),g:o.last}];}
+}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+const dayStr=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const mastered=id=>(S.box[id]||0)>=3;
+const failed=()=>BANK.filter(b=>S.box[b.id]===0);
+function streak(){const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);while(set.has(dayStr(d))){n++;d.setDate(d.getDate()-1);}return n;}
+function smartPick(pool,n){const sc=b=>{const x=S.box[b.id];return x===undefined?1:x===0?0:x+1;};return shuffle(pool).sort((a,b)=>sc(a)-sc(b)).slice(0,n);}
+function weakTopics(){return Object.keys(TOPICS).map(k=>{const s=S.topic[k]||{r:0,n:0};return {k,n:s.n,p:s.n?s.r/s.n:1};}).filter(x=>x.n>=5&&x.p<0.8).sort((a,b)=>a.p-b.p).slice(0,2);}
+
+/* ================= Voz ================= */
+const canSpeak="speechSynthesis" in window;
+let voice=null;
+function pickVoice(){if(!canSpeak)return;const vs=speechSynthesis.getVoices();voice=vs.find(v=>/es[-_](SV|MX|US|419)/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null;}
+if(canSpeak){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(t){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\$(\d+)/g,"$1 dólares").replace(/km\/h/g,"kilómetros por hora").replace(/RGT|LTT/g,"").replace(/art\.|arts\./g,"artículo"));u.lang=voice?voice.lang:"es-US";if(voice)u.voice=voice;u.rate=1;speechSynthesis.speak(u);}catch(e){}}
+const hush=()=>{if(canSpeak)try{speechSynthesis.cancel();}catch(e){}};
+
+/* ================= Utilidades UI ================= */
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let run=null,timerId=null;
+function topBar(title){return `<div class="top"><button class="x" data-back aria-label="Volver">←</button><h2>${esc(title)}</h2></div>`;}
+function bindBack(fn=home){const b=app.querySelector("[data-back]");if(b)b.onclick=()=>{hush();fn();};}
+function show(html){app.innerHTML=html;window.scrollTo(0,0);}
+
+/* ================= Inicio ================= */
+function examChart(){
+  const ex=S.exams.slice(-10);if(ex.length<2)return "";
+  const w=320,h=150,pl=26,pr=10,pt=12,pb=22,iw=w-pl-pr,ih=h-pt-pb;
+  const x=i=>pl+(ex.length===1?iw/2:i*iw/(ex.length-1)),y=g=>pt+ih-(g/10)*ih;
+  const pts=ex.map((e,i)=>`${x(i).toFixed(1)},${y(e.g).toFixed(1)}`).join(" ");
+  const grid=[0,5,7,10].map(g=>`<line x1="${pl}" x2="${w-pr}" y1="${y(g)}" y2="${y(g)}" stroke="${g===7?"var(--ok)":"var(--line)"}" stroke-width="1" ${g===7?'stroke-dasharray="4 3"':""}/><text x="${pl-6}" y="${y(g)+4}" text-anchor="end">${g}</text>`).join("");
+  const last=ex[ex.length-1];
+  return `<div class="card chart stack"><div class="row" style="justify-content:space-between"><h3>Tus simulacros</h3><span class="src">línea verde = 7.0</span></div>
+   <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Notas de tus últimos simulacros">${grid}
+   <polyline points="${pl},${y(ex[0].g)} ${pts} ${x(ex.length-1)},${pt+ih} ${pl},${pt+ih}" fill="var(--accent)" opacity=".12" stroke="none"/>
+   <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+   ${ex.map((e,i)=>`<circle cx="${x(i)}" cy="${y(e.g)}" r="${i===ex.length-1?5:3}" fill="${e.g>=7?"var(--ok)":"var(--bad)"}"/>`).join("")}
+   <text x="${x(ex.length-1)}" y="${y(last.g)-9}" text-anchor="end" style="font-weight:700;fill:var(--fg)">${last.g.toFixed(1)}</text></svg></div>`;
+}
+function home(){
+  hush();clearInterval(timerId);run=null;
+  const tot=BANK.length,dom=BANK.filter(b=>mastered(b.id)).length,pct=Math.round(dom/tot*100),C=2*Math.PI*40,nf=failed().length;
+  const best=S.exams.length?Math.max(...S.exams.map(e=>e.g)):null,last=S.exams.length?S.exams[S.exams.length-1].g:null;
+  const weak=weakTopics();
+  show(`<div class="stack">
+   <div class="card">
+    <div class="hero">
+     <svg class="ring" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="40" fill="none" stroke="var(--sunk)" stroke-width="9"/><circle cx="45" cy="45" r="40" fill="none" stroke="var(--ok)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}" transform="rotate(-90 45 45)"/><text x="45" y="52" font-size="21" text-anchor="middle" fill="var(--fg)">${pct}%</text></svg>
+     <div><h1>Licencia SV</h1><p class="muted">${dom} de ${tot} preguntas dominadas. Se domina al acertarla 3 veces seguidas.</p></div>
+    </div>
+    <div class="stats">
+     <div class="stat"><b>${streak()}</b><span>días seguidos</span></div>
+     <div class="stat"><b>${last!=null?last.toFixed(1):"–"}</b><span>último examen</span></div>
+     <div class="stat"><b>${best!=null?best.toFixed(1):"–"}</b><span>mejor nota</span></div>
+    </div>
+   </div>
+   ${weak.length?`<div class="card weak stack"><h3>Te conviene repasar</h3><ul>${weak.map(w=>`<li><b>${esc(TOPICS[w.k])}</b>: ${Math.round(w.p*100)}% de aciertos</li>`).join("")}</ul><button class="btn primary" data-weak>Practicar mis temas débiles</button></div>`:""}
+   <button class="mode main" data-go="daily"><span class="ico">10</span><span><b>Práctica del día</b><span>10 preguntas. Primero las que fallaste y las nuevas.</span></span></button>
+   <button class="mode" data-go="exam"><span class="ico c">30</span><span><b>Simulacro de examen</b><span>30 preguntas con reloj de 30 minutos. Las respuestas se ven al final. Apruebas con 7.0.</span></span></button>
+   <button class="mode" data-go="errors" ${nf?"":"disabled"}><span class="ico b">${nf}</span><span><b>Repasar mis errores</b><span>${nf?"Las preguntas que fallaste la última vez.":"No tienes errores pendientes."}</span></span></button>
+   <div class="grid2">
+    <button class="mode" data-go="learn"><span class="ico a">Aa</span><span><b>Aprender</b><span>Resúmenes cortos por tema</span></span></button>
+    <button class="mode" data-go="cards"><span class="ico d">⇆</span><span><b>Tarjetas</b><span>Repaso rápido</span></span></button>
+    <button class="mode" data-go="practical"><span class="ico c">✓</span><span><b>Examen práctico</b><span>Clutch, llanta, estacionar</span></span></button>
+    <button class="mode" data-go="settings"><span class="ico d">⚙</span><span><b>Voz y respaldo</b><span>Lectura en voz alta, guardar avance</span></span></button>
+   </div>
+   ${examChart()}
+   <p class="label">Practicar por tema</p>
+   <div class="topics">${Object.entries(TOPICS).map(([k,v])=>{const all=BANK.filter(b=>b.t===k),d=all.filter(b=>mastered(b.id)).length;return `<button class="topic" data-topic="${k}"><b>${esc(v)}</b><small>${d}/${all.length}</small><span class="bar"><i style="width:${d/all.length*100}%"></i></span></button>`;}).join("")}</div>
+   <div class="tip"><b>Truco para las multas:</b> leve ($50) son papeles y estado del carro; grave ($100) son maniobras que estorban a otros; muy grave ($150) es lo que pone vidas en peligro.</div>
+   <p class="foot">Preguntas basadas en el Reglamento General de Tránsito y la Ley de Transporte Terrestre. Las multas usan los montos de la reforma (leve $50, grave $100, muy grave $150), tomados de notas de prensa de 2026 (<a href="https://diario.elmundo.sv/politica/asamblea-aprueba-estas-130-infracciones-de-transito-con-sus-nuevas-multas" target="_blank" rel="noopener">El Mundo</a>, <a href="https://www.elsalvador.com/noticias/nacional/multas-semaforos-rojo-vmt/1301150/2026/" target="_blank" rel="noopener">El Diario de Hoy</a>). La nota de 7.0 y el tiempo del simulacro son de práctica; confirma los del examen real con tu escuela. Tu avance se guarda en este teléfono.</p>
+  </div>`);
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;
+    if(g==="daily")start(smartPick(BANK,10),"Práctica del día");
+    if(g==="exam")start(examSet(),"Simulacro de examen",true);
+    if(g==="errors")start(shuffle(failed()).slice(0,15),"Mis errores");
+    if(g==="learn")learnList();
+    if(g==="cards")cardsPick();
+    if(g==="practical")practical();
+    if(g==="settings")settings();});
+  app.querySelectorAll("[data-topic]").forEach(b=>b.onclick=()=>start(smartPick(BANK.filter(x=>x.t===b.dataset.topic),10),TOPICS[b.dataset.topic]));
+  const wb=app.querySelector("[data-weak]");if(wb)wb.onclick=()=>start(smartPick(BANK.filter(x=>weak.some(w=>w.k===x.t)),12),"Mis temas débiles");
+}
+function examSet(){const take=(t,n)=>shuffle(BANK.filter(b=>b.t===t)).slice(0,n);return shuffle([...take("senales",7),...take("normas",9),...take("peatones",4),...take("carro",4),...take("multas",3),...take("seguridad",3)]);}
+
+/* ================= Preguntas ================= */
+function start(list,title,exam=false){
+  if(!list.length){home();return;}
+  run={list,title,exam,i:0,right:0,wrong:[],answers:[],end:exam?Date.now()+30*60*1000:0};
+  if(!S.days.includes(today())){S.days.push(today());S.days=S.days.slice(-90);save();}
+  clearInterval(timerId);
+  if(exam)timerId=setInterval(tick,1000);
+  ask();
+}
+function fmt(ms){ms=Math.max(0,ms);const m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60;return m+":"+String(s).padStart(2,"0");}
+function tick(){if(!run||!run.exam)return;const left=run.end-Date.now();const el=document.getElementById("timer");if(el){el.textContent=fmt(left);el.classList.toggle("low",left<5*60000);}if(left<=0){clearInterval(timerId);finish(true);}}
+function readCur(){const {it,opts}=run.cur;speak(it.q+(it.sign&&it.q.includes("señal")?"":"")+". "+opts.map((o,k)=>"ABC"[k]+": "+o).join(". "));}
+function ask(){
+  const it=run.list[run.i],b=it.build(),opts=it.fixed?b.opts:shuffle(b.opts);
+  run.cur={it,b,opts};
+  show(`<div class="stack">
+   <div class="top"><button class="x" id="quit" aria-label="Salir">✕</button><div class="prog"><i style="width:${run.i/run.list.length*100}%"></i></div>
+   <span class="count">${run.exam?`<span class="timer" id="timer">${fmt(run.end-Date.now())}</span> · `:""}${run.i+1}/${run.list.length}</span></div>
+   <div class="qhead"><span class="tag">${esc(TOPICS[it.t])}</span>${canSpeak?`<button class="speak" id="say">🔊 Escuchar</button>`:""}</div>
+   ${it.sign?`<div class="signbox"><svg viewBox="0 0 100 100" role="img" aria-label="Señal">${it.sign}</svg></div>`:""}
+   <p class="qtext">${esc(it.q)}</p>
+   <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${"ABC"[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+   <div id="after"></div>
+  </div>`);
+  document.getElementById("quit").onclick=quitAsk;
+  const say=document.getElementById("say");if(say)say.onclick=readCur;
+  app.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>answer(+btn.dataset.k));
+  if(S.voice&&S.auto)readCur();
+}
+function quitAsk(){
+  hush();
+  const box=document.getElementById("after");
+  if(run.exam){box.innerHTML=`<div class="card stack"><p class="msg">¿Salir del simulacro? No se guardará la nota.</p><div class="row"><button class="btn ghost" id="stay">Seguir</button><button class="btn bad" id="leave">Salir</button></div></div>`;
+    document.getElementById("stay").onclick=()=>box.innerHTML="";document.getElementById("leave").onclick=home;box.scrollIntoView({block:"nearest"});}
+  else if(run.right+run.wrong.length>0)finish();else home();
+}
+function answer(k){
+  const {it,b,opts}=run.cur,good=opts[k]===b.ok;
+  const ts=S.topic[it.t]||(S.topic[it.t]={r:0,n:0});ts.n++;if(good)ts.r++;
+  if(good){run.right++;S.box[it.id]=Math.min((S.box[it.id]||0)+1,5);}else{S.box[it.id]=0;run.wrong.push({q:it.q,name:it.name,a:b.ok});}
+  save();
+  const last=run.i===run.list.length-1;
+  if(run.exam){ // en el simulacro no se muestra la respuesta, como en el examen real
+    app.querySelectorAll(".opt").forEach((el,j)=>{el.disabled=true;if(j===k)el.classList.add("picked");});
+    setTimeout(()=>{run.i++;run.i<run.list.length?ask():finish();},350);return;
+  }
+  app.querySelectorAll(".opt").forEach((el,j)=>{el.disabled=true;if(opts[j]===b.ok)el.classList.add("ok");else if(j===k)el.classList.add("bad");});
+  const fbText=(good?"Correcto. ":"La respuesta es: "+b.ok+". ")+it.ex+(it.tr?" Para recordar: "+it.tr:"");
+  document.getElementById("after").innerHTML=`<div class="stack"><div class="fb ${good?"ok":"bad"}"><strong>${good?"¡Correcto!":"Respuesta: "+esc(b.ok)}</strong><p>${esc(it.ex)}</p>${it.tr?`<p class="truco"><b>Para recordar:</b> ${esc(it.tr)}</p>`:""}</div><button class="btn primary" id="next">${last?"Ver resultado":"Siguiente"}</button></div>`;
+  const n=document.getElementById("next");n.onclick=()=>{hush();run.i++;run.i<run.list.length?ask():finish();};
+  n.focus({preventScroll:true});
+  document.getElementById("after").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
+  if(S.voice&&S.auto)speak(fbText);
+}
+function finish(timeUp=false){
+  hush();clearInterval(timerId);
+  const total=run.exam?run.list.length:Math.max(run.right+run.wrong.length,1);
+  if(run.exam){for(let j=run.i;j<run.list.length;j++){if(!run.wrong.find(w=>w.q===run.list[j].q)){const b=run.list[j].build();run.wrong.push({q:run.list[j].q,name:run.list[j].name,a:b.ok,skip:true});}}}
+  const grade=Math.round(run.right/total*100)/10,pass=grade>=7;
+  if(run.exam){S.exams.push({d:today(),g:grade});S.exams=S.exams.slice(-30);save();}
+  show(`<div class="stack">
+   <div class="card stack" style="text-align:center">
+    <span class="tag">${esc(run.title)}</span>
+    <div class="score ${pass?"pass":"fail"}">${grade.toFixed(1)}</div>
+    <p>${run.right} de ${total} correctas.${timeUp?" Se acabó el tiempo.":""} ${run.exam?(pass?"Con esta nota aprobarías.":"Todavía no alcanza el 7.0. Repasa tus errores y vuelve a intentarlo."):(pass?"¡Muy bien!":"Vale la pena repasar los errores.")}</p>
+   </div>
+   ${run.wrong.length?`<div class="card review"><h2>Para repasar</h2><ul>${run.wrong.map(w=>`<li>${esc(w.q)}${w.name?` <span class="muted">(${esc(w.name)})</span>`:""}${w.skip?' <span class="muted">· sin responder</span>':""}<small>✓ ${esc(w.a)}</small></li>`).join("")}</ul></div>`:""}
+   <button class="btn primary" id="again">Volver al inicio</button>
+  </div>`);
+  document.getElementById("again").onclick=home;
+}
+
+/* ================= Aprender ================= */
+function learnList(){
+  show(`<div class="stack">${topBar("Aprender")}
+   <p class="muted">Lee un tema en dos minutos y luego practícalo. Los números de artículo son del Reglamento General de Tránsito, salvo que diga otra cosa.</p>
+   <div class="topics">${LESSONS.map(l=>`<button class="topic" data-l="${l.id}"><b>${esc(l.t)}</b><small>${S.learned[l.id]?"✓ leído":l.pts.length+" puntos"}</small></button>`).join("")}</div></div>`);
+  bindBack();
+  app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>lesson(b.dataset.l));
+}
+function lesson(id){
+  const l=LESSONS.find(x=>x.id===id);S.learned[id]=1;save();
+  const plain=l.t+". "+l.pts.map(p=>p[0].replace(/<[^>]+>/g,"")).join(". ");
+  show(`<div class="stack">${topBar(l.t)}
+   ${canSpeak?`<button class="speak" id="say" style="align-self:flex-start">🔊 Escuchar el tema</button>`:""}
+   <div class="card lesson"><ul>${l.pts.map(p=>`<li>${p[0]}${p[1]?` <span class="art">(${esc(p[1])})</span>`:""}</li>`).join("")}</ul></div>
+   <button class="btn primary" id="prac">Practicar: ${esc(TOPICS[l.topic])}</button>
+   <button class="btn ghost" id="cardsBtn">Repasar con tarjetas</button>
+  </div>`);
+  bindBack(learnList);
+  const say=document.getElementById("say");if(say)say.onclick=()=>speak(plain);
+  document.getElementById("prac").onclick=()=>{hush();start(smartPick(BANK.filter(x=>x.t===l.topic),10),TOPICS[l.topic]);};
+  document.getElementById("cardsBtn").onclick=()=>{hush();cards(l.topic);};
+}
+
+/* ================= Tarjetas ================= */
+function cardsPick(){
+  show(`<div class="stack">${topBar("Tarjetas")}
+   <p class="muted">Lee la pregunta, piensa la respuesta y toca la tarjeta para voltearla. Luego marca si ya te la sabes.</p>
+   <div class="topics"><button class="topic" data-c="all"><b>Todos los temas</b><small>${BANK.length}</small></button>${Object.entries(TOPICS).map(([k,v])=>`<button class="topic" data-c="${k}"><b>${esc(v)}</b><small>${BANK.filter(b=>b.t===k).length}</small></button>`).join("")}</div></div>`);
+  bindBack();
+  app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>cards(b.dataset.c));
+}
+function cards(topic){
+  const pool=topic==="all"?BANK:BANK.filter(b=>b.t===topic);
+  const deck=smartPick(pool,15);let i=0,known=0;
+  const draw=()=>{
+    if(i>=deck.length){show(`<div class="stack">${topBar("Tarjetas")}<div class="card stack" style="text-align:center"><div class="score pass">${known}/${deck.length}</div><p>Te sabías ${known} de ${deck.length}. Las que marcaste para repasar te saldrán primero en la práctica.</p></div><button class="btn primary" id="more">Otra ronda</button><button class="btn ghost" id="h">Volver al inicio</button></div>`);
+      bindBack(cardsPick);document.getElementById("more").onclick=()=>cards(topic);document.getElementById("h").onclick=home;return;}
+    const it=deck[i],b=it.build();
+    show(`<div class="stack">
+     <div class="top"><button class="x" data-back aria-label="Volver">←</button><div class="prog"><i style="width:${i/deck.length*100}%"></i></div><span class="count">${i+1}/${deck.length}</span></div>
+     <button class="card flash" id="flip">
+      ${it.sign?`<div class="signbox"><svg viewBox="0 0 100 100" aria-hidden="true">${it.sign}</svg></div>`:""}
+      <p class="qtext">${esc(it.q)}</p>
+      <div id="back" hidden><p class="ans">${esc(b.ok)}</p><p class="muted">${esc(it.ex)}</p></div>
+      <p class="muted" id="hint">Toca para ver la respuesta</p>
+     </button>
+     <div class="row" id="rate" hidden><button class="btn bad" id="no">Repasar</button><button class="btn ok" id="yes">Ya me la sé</button></div>
+    </div>`);
+    bindBack(cardsPick);
+    document.getElementById("flip").onclick=()=>{document.getElementById("back").hidden=false;document.getElementById("hint").hidden=true;document.getElementById("rate").hidden=false;if(S.voice)speak(b.ok+". "+it.ex);};
+    document.getElementById("yes").onclick=()=>{S.box[it.id]=Math.min((S.box[it.id]||0)+1,5);known++;save();i++;hush();draw();};
+    document.getElementById("no").onclick=()=>{S.box[it.id]=0;save();i++;hush();draw();};
+  };
+  draw();
+}
+
+/* ================= Examen práctico ================= */
+function practical(){
+  show(`<div class="stack">${topBar("Examen práctico")}
+   <p class="muted">Repasa estos pasos antes de tu clase. Toca cada paso para marcarlo.</p>
+   ${PRACTICAL.map(p=>{const done=p.items.filter((_,j)=>S.checks[p.id+j]).length;return `<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h3>${esc(p.t)}</h3><span class="src">${done}/${p.items.length}</span></div>
+    ${p.items.map((t,j)=>`<button class="check ${S.checks[p.id+j]?"on":""}" data-c="${p.id+j}" aria-pressed="${!!S.checks[p.id+j]}"><span class="box">${S.checks[p.id+j]?"✓":j+1}</span><span>${esc(t)}</span></button>`).join("")}
+    ${canSpeak?`<button class="speak" data-say="${p.id}" style="margin-top:10px">🔊 Escuchar pasos</button>`:""}</div>`;}).join("")}
+   <button class="btn ghost" id="clear">Desmarcar todo</button>
+  </div>`);
+  bindBack();
+  app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const k=b.dataset.c;S.checks[k]=!S.checks[k];save();const y=window.scrollY;practical();window.scrollTo(0,y);});
+  app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>{const p=PRACTICAL.find(x=>x.id===b.dataset.say);speak(p.t+". "+p.items.map((t,j)=>"Paso "+(j+1)+": "+t).join(". "));});
+  document.getElementById("clear").onclick=()=>{S.checks={};save();practical();};
+}
+
+/* ================= Voz y respaldo ================= */
+function settings(msg=""){
+  const code=(()=>{try{return btoa(unescape(encodeURIComponent(JSON.stringify(S))));}catch(e){return "";}})();
+  show(`<div class="stack">${topBar("Voz y respaldo")}
+   <div class="card stack"><h3>Lectura en voz alta</h3>
+    ${canSpeak?`<button class="toggle" role="switch" id="tv" aria-checked="${S.voice}"><span>Usar voz</span><span class="sw"></span></button>
+    <button class="toggle" role="switch" id="ta" aria-checked="${S.auto}" ${S.voice?"":"disabled"}><span>Leer cada pregunta automáticamente</span><span class="sw"></span></button>
+    <button class="btn ghost" id="test">Probar la voz</button>`:`<p class="muted">Este navegador no permite leer en voz alta.</p>`}
+   </div>
+   <div class="card stack"><h3>Guardar tu avance</h3>
+    <p class="muted">Copia este código y guárdalo en tus notas o mándatelo por WhatsApp. Si cambias de teléfono o se borra el navegador, lo pegas abajo y recuperas todo.</p>
+    <textarea id="code" readonly>${esc(code)}</textarea>
+    <button class="btn primary" id="copy">Copiar código</button>
+   </div>
+   <div class="card stack"><h3>Recuperar avance</h3>
+    <textarea id="paste" placeholder="Pega aquí tu código"></textarea>
+    <button class="btn ghost" id="load">Recuperar</button>
+    ${msg?`<p class="msg">${esc(msg)}</p>`:""}
+   </div>
+   <div id="resetBox"><button class="btn ghost" id="reset">Borrar mi avance</button></div>
+  </div>`);
+  bindBack();
+  if(canSpeak){
+    document.getElementById("tv").onclick=()=>{S.voice=!S.voice;if(!S.voice)S.auto=false;save();settings();};
+    document.getElementById("ta").onclick=()=>{S.auto=!S.auto;save();settings();};
+    document.getElementById("test").onclick=()=>speak("Hola. Así voy a leer tus preguntas. ¿Qué significa la luz roja intermitente?");
+  }
+  document.getElementById("copy").onclick=async()=>{const ta=document.getElementById("code");const b=document.getElementById("copy");
+    try{await navigator.clipboard.writeText(ta.value);b.textContent="Código copiado";}catch(e){ta.focus();ta.select();b.textContent="Selecciona y copia el código";}};
+  document.getElementById("load").onclick=()=>{const v=document.getElementById("paste").value.trim();
+    try{const d=JSON.parse(decodeURIComponent(escape(atob(v))));if(!d||typeof d.box!=="object")throw 0;S=Object.assign(blank(),d);save();settings("Listo: tu avance se recuperó.");}
+    catch(e){settings("Ese código no es válido. Revisa que lo copiaste completo.");}};
+  document.getElementById("reset").onclick=()=>{document.getElementById("resetBox").innerHTML=`<div class="card stack"><p>¿Seguro? Se borra todo tu avance en este teléfono.</p><div class="row"><button class="btn ghost" id="no">Cancelar</button><button class="btn bad" id="yes">Sí, borrar</button></div></div>`;
+    document.getElementById("no").onclick=()=>settings();document.getElementById("yes").onclick=()=>{S=blank();save();settings("Se borró tu avance.");};};
+}
+
+home();
+
+/* ================= Funciona sin internet ================= */
+if("serviceWorker" in navigator && location.protocol==="https:" && !/claude\.ai|claudeusercontent|anthropic/i.test(location.hostname)){
+  try{navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}
+}
+</script>
+</body>
+</html>
