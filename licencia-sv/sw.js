@@ -1,5 +1,5 @@
 // Licencia SV: guarda la app en el teléfono para usarla sin internet.
-const CACHE = "licencia-sv-v2";
+const CACHE = "licencia-sv-v3";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

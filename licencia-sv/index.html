@@ -203,6 +203,32 @@ const SIGNS=[
  ["Roja intermitente",light(["r","blink"]),"Detenerte por completo como en un ALTO y avanzar cuando sea seguro.","sem",0],
  ["Luz roja",light(["r"]),"Detenerte antes de la línea. Pasarse el rojo es falta muy grave, $150, y hay cámaras.","sem",0],
  ["Agente con los dos brazos extendidos",agent2,"Es «paro general»: todos los vehículos se detienen (art. 149).","sem",0],
+ // ---- Señales del manual de la escuela de manejo ----
+ ["Entronque en Y",dia(`<path d="M50 80 V52 L34 26 M50 52 L66 26" ${sw(K,8)}/>`),"Precaución: adelante el camino se divide en Y y puede aparecer tráfico.","prev",0],
+ ["Redondel próximo",dia(`<circle cx="50" cy="50" r="15" fill="none" stroke="${K}" stroke-width="6"/><polygon points="62,34 72,40 62,46" fill="${K}"/><polygon points="38,66 28,60 38,54" fill="${K}"/>`),"Prepárate: tiene prioridad el que ya circula dentro del redondel.","prev",0],
+ ["Puente angosto",dia(`<path d="M36 22 V40 L42 50 L36 60 V78 M64 22 V40 L58 50 L64 60 V78" ${sw(K,6)}/>`),"El puente reduce el ancho: entra con precaución y mira el tráfico contrario.","prev",0],
+ ["Reducción de carriles",dia(`<path d="M38 80 V22 M62 80 V56 L50 40 V22" ${sw(K,6)}/>`),"La carretera pierde un carril: prepárate para incorporarte con cuidado.","prev",0],
+ ["Cruce de ferrocarril",dia(`<path d="M28 72 L72 28 M28 28 L72 72" ${sw(K,7)}/>`),"Pon atención y escucha: si viene el tren, detente y mira bien antes de cruzar.","prev",0],
+ ["Vado",dia(`<path d="M22 46 q7 -6 14 0 t14 0 t14 0 t14 0 M22 60 q7 -6 14 0 t14 0 t14 0 t14 0" ${sw(K,5)}/>`),"Puede haber agua sobre la calle: baja la velocidad.","prev",0],
+ ["Ciclistas en la vía",dia(`<circle cx="34" cy="60" r="10" fill="none" stroke="${K}" stroke-width="4"/><circle cx="66" cy="60" r="10" fill="none" stroke="${K}" stroke-width="4"/><path d="M34 60 L46 44 L60 44 L66 60 M46 44 L52 60 L60 44 M44 38 h8" ${sw(K,4)}/><circle cx="56" cy="30" r="5" fill="${K}"/>`),"Puede haber bicicletas en la vía: precaución al rebasarlas.","prev",0],
+ ["Superficie resbaladiza",dia(`<rect x="34" y="30" width="32" height="22" rx="5" fill="${K}"/><path d="M30 64 q6 -8 12 0 t12 0 M48 74 q6 -8 12 0 t12 0" ${sw(K,4)}/>`),"La calle se pone lisa con lluvia y el carro puede patinar (hidroplaneo): baja la velocidad.","prev",0],
+ ["Zona de derrumbes",dia(`<path d="M24 74 L42 26 L48 74 Z" fill="${K}"/><circle cx="58" cy="52" r="6" fill="${K}"/><circle cx="66" cy="66" r="5" fill="${K}"/><circle cx="54" cy="70" r="4" fill="${K}"/>`),"Pueden caer piedras o tierra sobre la carretera: maneja atento.","prev",0],
+ ["Use luz baja",wht(`<path d="M30 38 a14 14 0 0 0 0 24 Z" fill="${K}"/><path d="M38 44 L66 52 M38 52 L66 60 M38 60 L66 68" ${sw(K,4)}/>`),"Enciende luces bajas, sobre todo cuando viene un carro de frente a unos 150 m.","reg",0],
+ ["No hay paso",proh(up(50,22,80)),"No puedes seguir de frente por ese tramo.","reg",0],
+ ["Prohibido usar el pito",proh(`<path d="M28 44 H40 L62 32 V68 L40 56 H28 Z" fill="${K}"/>`),"No suenes el pito, salvo para evitar un accidente.","reg",0],
+ ["Estacionamiento permitido",wht(`<circle cx="50" cy="50" r="33" fill="none" stroke="${R}" stroke-width="7"/>`+tx("E",50,66,46)),"Aquí sí puedes estacionar, a veces solo en el horario que indica la placa.","reg",0],
+ ["Se permite virar en U",wht(`<circle cx="50" cy="50" r="33" fill="none" stroke="${R}" stroke-width="7"/><path d="M40 76 V46 a11 11 0 0 1 22 0 V58" ${sw()}/><polygon points="52,56 72,56 62,72" fill="${K}"/>`),"En ese punto sí puedes dar la vuelta en U, con precaución.","reg",0],
+ ["No ciclistas",proh(`<circle cx="36" cy="60" r="9" fill="none" stroke="${K}" stroke-width="4"/><circle cx="64" cy="60" r="9" fill="none" stroke="${K}" stroke-width="4"/><path d="M36 60 L46 46 L58 46 L64 60 M46 46 L52 60 L58 46" ${sw(K,4)}/>`),"Las bicicletas no pueden entrar a esa vía.","reg",0],
+ ["No peatones",proh(per(K,.7,15,14)),"Los peatones no pueden cruzar ni caminar ahí.","reg",0],
+ ["No camiones",proh(`<rect x="26" y="40" width="34" height="20" fill="${K}"/><path d="M60 46 H70 L76 54 V60 H60 Z" fill="${K}"/><circle cx="36" cy="64" r="5" fill="${K}"/><circle cx="68" cy="64" r="5" fill="${K}"/>`),"Los vehículos pesados no pueden pasar; deben usar otra ruta.","reg",0],
+ ["Altura máxima",`<circle cx="50" cy="50" r="44" fill="${W}" stroke="${R}" stroke-width="7"/><polygon points="50,16 43,26 57,26" fill="${K}"/><polygon points="50,84 43,74 57,74" fill="${K}"/>`+tx("4.20",50,58,22),"Tu vehículo con su carga no puede pasar de esa altura.","reg",0],
+ ["Peso máximo",`<circle cx="50" cy="50" r="44" fill="${W}" stroke="${R}" stroke-width="7"/>`+tx("10 t",50,60,26),"Indica el peso máximo permitido por vehículo en ese tramo.","reg",0],
+ ["No bloquear la intersección",wht(tx("NO",50,34,13)+tx("BLOQUEAR",50,50,12)+tx("CRUCE",50,66,13)),"Si no puedes cruzar completo, no entres: no te quedes en medio del cruce.","reg",1],
+ ["Use cinturón de seguridad",wht(`<circle cx="50" cy="30" r="8" fill="${K}"/><path d="M38 42 H62 V72 H38 Z" fill="${K}"/><path d="M60 40 L40 74" stroke="${Y}" stroke-width="6"/>`),"Es obligatorio usar el cinturón, conductor y acompañantes.","reg",0],
+ ["Abanderado",`<rect x="2" y="2" width="96" height="96" rx="10" fill="#DDE6EE"/><circle cx="42" cy="26" r="8" fill="#2B3A55"/><rect x="34" y="35" width="16" height="30" rx="4" fill="${O}"/><path d="M38 65 L36 90 M46 65 L48 90" ${sw("#2B3A55",6)}/><path d="M50 44 L66 34" ${sw("#2B3A55",5)}/><line x1="66" y1="34" x2="66" y2="70" stroke="#555" stroke-width="3"/><circle cx="66" cy="26" r="11" fill="${R}"/>`+tx("ALTO",66,30,7,W),"Una persona con paleta en una obra: si te muestra ALTO te detienes; si te muestra SIGA o mueve la bandera, avanzas despacio.","obra",0],
+ ["Cono de obras",`<rect x="2" y="2" width="96" height="96" rx="10" fill="#DDE6EE"/><polygon points="50,14 70,82 30,82" fill="${O}"/><polygon points="44,36 56,36 59,48 41,48" fill="${W}"/><polygon points="39,56 61,56 64,68 36,68" fill="${W}"/><rect x="24" y="82" width="52" height="6" fill="${K}"/>`,"Marca trabajos u obstáculos: síguelos y pasa despacio.","obra",0],
+ ["Franja amarilla en el borde",road(`<rect x="8" y="2" width="6" height="96" fill="${Y}"/>`+dash(47.5,W)),"No puedes estacionarte en toda la zona pintada de amarillo.","pav",0],
+ ["Cuadrícula amarilla en el cruce",road(`<clipPath id="cgrid"><rect x="10" y="10" width="80" height="80"/></clipPath><g clip-path="url(#cgrid)">`+[0,1,2,3,4,5,6,7,8].map(i=>`<line x1="${i*14}" y1="10" x2="${i*14-40}" y2="90" stroke="${Y}" stroke-width="3"/><line x1="${i*14-40}" y1="10" x2="${i*14}" y2="90" stroke="${Y}" stroke-width="3"/>`).join("")+`</g>`+`<rect x="10" y="10" width="80" height="80" fill="none" stroke="${Y}" stroke-width="4"/>`),"No te quedes en medio del cruce: si no puedes pasar completo, espera antes.","pav",0],
  ["Línea amarilla continua",road(solid(47.5,Y)),"No cruzarla para adelantar ni para dar vuelta en U.","pav",0],
  ["Línea amarilla discontinua",road(dash(47.5,Y)),"Puedes cruzarla para adelantar, solo si el carril contrario está libre.","pav",0],
  ["Doble línea amarilla continua",road(solid(43,Y)+solid(52,Y)),"No cruzarla en ningún sentido. Rebasarla es falta grave, $100.","pav",0],
@@ -348,7 +374,20 @@ const Q=[
  ["seguridad","¿Cuántos puntos suma una falta grave?","3","1","6","Leve 1, grave 3, muy grave 6.","1 · 3 · 6"],
  ["seguridad","¿Con cuántos puntos se suspende una licencia particular?","Al pasar de 15 puntos","Al pasar de 5 puntos","Al pasar de 30 puntos","La primera suspensión es de al menos 2 años (reforma de 2023)."],
  ["seguridad","¿Cuántas preguntas tiene el examen teórico del Viceministerio de Transporte?","30","100","10","En 2025 se redujo a 30. En las escuelas de manejo el examen es de 50."],
- ["seguridad","En el examen práctico, ¿qué te reprueba de inmediato?","Pasar un ALTO, ir en sentido contrario o una falta muy grave","Usar la direccional","Ir despacio","Una falta muy grave de la tabla de multas reprueba automáticamente."]
+ ["seguridad","En el examen práctico, ¿qué te reprueba de inmediato?","Pasar un ALTO, ir en sentido contrario o una falta muy grave","Usar la direccional","Ir despacio","Una falta muy grave de la tabla de multas reprueba automáticamente."],
+ // ---- Del manual de la escuela de manejo ----
+ ["senales","Según el manual, ¿de qué colores son las señales preventivas?","Fondo amarillo con letras y orla negras","Fondo blanco con orla roja","Fondo azul con letras blancas","Las reglamentarias son blancas con orla roja y símbolos negros; las informativas, azules con blanco.","Amarillo avisa, rojo prohíbe, azul informa."],
+ ["senales","Según el manual, ¿de qué colores son las señales reglamentarias?","Fondo blanco, orla roja y símbolos negros","Fondo amarillo y negro","Fondo verde y blanco","Indican limitaciones, prohibiciones o restricciones. No cumplirlas es una infracción."],
+ ["senales","¿Qué son las señales horizontales?","Las líneas, flechas y letras pintadas en el pavimento","Las placas en los postes","Los semáforos","Las señales verticales son las placas en postes o estructuras."],
+ ["senales","¿Para qué sirven las señales informativas?","Para guiarte: destinos, distancias y servicios","Para prohibir algo","Para avisar un peligro","Son azules; las de destino suelen ser verdes. Las de ecoturismo tendrán fondo café en el futuro."],
+ ["senales","Ves una isleta pintada a la orilla de la carretera. ¿Para qué es?","Solo para detenerte en una emergencia","Para estacionarte","Para adelantar","El manual aclara que esa isleta no es para estacionarse."],
+ ["normas","¿Cuándo debes cambiar a luces bajas en carretera si viene un carro de frente?","Cuando esté a unos 150 metros","Cuando ya lo tengas al lado","Nunca","Así lo indica la señal «Use luz baja» del manual."],
+ ["normas","Vas a bajar una pendiente pronunciada. Según el manual, ¿cómo bajas?","En compresión: con una marcha baja","En neutro","Con el clutch presionado","Bajar en compresión es dejar que el motor frene con una marcha más baja."],
+ ["normas","Vas a subir una pendiente pronunciada. ¿Qué recomienda el manual?","Subir sin forzar el motor, con la marcha adecuada","Subir en la marcha más alta","Subir con el clutch a medias todo el tiempo","Si el motor se esfuerza, baja una marcha."],
+ ["normas","Llegas a un cruce de ferrocarril y escuchas el pito del tren. ¿Qué haces?","Te detienes y observas bien antes de cruzar","Aceleras para pasar antes","Pitas tú también","El tren siempre tiene prioridad."],
+ ["normas","Una persona de la obra te muestra una paleta roja que dice ALTO. ¿Qué haces?","Te detienes","Pasas despacio","Pitas y sigues","El abanderado controla el paso en las obras: obedécelo como a una señal."],
+ ["normas","Ves en el piso del cruce una cuadrícula pintada. ¿Qué significa?","No quedarte en medio del cruce bloqueándolo","Zona para estacionar","Paso de bicicletas","Si no puedes cruzar completo, esperas antes de la cuadrícula."],
+ ["normas","Al acercarte a una zona de obras que cierra tu carril, ¿cuándo te pasas al carril libre?","Con suficiente anticipación, no hasta estar encima","Al último momento","Cuando el abanderado te pite","Así lo indica el manual en la señalización de obras."]
 ];
 
 /* Multas (montos de la reforma; notas de prensa 2026) */
@@ -380,6 +419,17 @@ const LESSONS=[
   ["<b>Rojo y giro a la derecha</b>: se permite como un ALTO, salvo señal que lo prohíba.","art. 124"],
   ["Agente con los <b>dos brazos extendidos</b>: paro general, todos se detienen.","art. 149"],
   ["Formas: <b>octágono</b> = ALTO; <b>triángulo invertido</b> = ceda; <b>rombo amarillo</b> = peligro; <b>círculo rojo</b> = prohibido; <b>círculo azul</b> = obligatorio; <b>naranja</b> = obras.",""]]},
+ {id:"man",t:"Señales del manual de la escuela",topic:"senales",pts:[
+  ["<b>Preventivas</b>: fondo amarillo, letras y orla negras. Avisan un peligro.","manual"],
+  ["<b>Reglamentarias</b>: fondo blanco, orla roja, símbolos negros. Desobedecerlas es infracción.","manual"],
+  ["<b>Informativas</b>: fondo azul con blanco (destinos en verde). Las de ecoturismo serán café.","manual"],
+  ["<b>Horizontales</b>: todo lo pintado en el piso: líneas, flechas, letras, cuadrículas.","manual"],
+  ["<b>Use luz baja</b>: cambia a bajas cuando viene un carro de frente a unos <b>150 m</b>.","manual"],
+  ["Pendiente hacia abajo: baja <b>en compresión</b> (marcha baja). Hacia arriba: sin forzar el motor.","manual"],
+  ["<b>Cruce de ferrocarril</b>: escucha; si viene el tren, te detienes y miras antes de cruzar.","manual"],
+  ["<b>Abanderado</b> en obras: paleta ALTO = te detienes; SIGA = avanzas despacio. Cámbiate de carril con anticipación.","manual"],
+  ["<b>Cuadrícula</b> en el cruce = no quedarte en medio. <b>Franja amarilla</b> en el borde = no estacionar. La <b>isleta</b> de la orilla es solo para emergencias.","manual"],
+  ["Ojo: en una señal de zona escolar el manual dice «hasta 25 km/h», pero el reglamento (art. 146) dice <b>10 km/h</b>. Pregúntale a tu instructor cuál usar en el examen.","manual y art. 146"]]},
  {id:"vel",t:"Velocidades",topic:"seguridad",pts:[
   ["Carro en <b>ciudad</b>: 50 km/h si no hay señal.","art. 145"],
   ["Bocacalles, esquinas y cruces: <b>20 km/h</b> (camiones y buses, 10).","art. 145"],
@@ -540,7 +590,7 @@ function home(){
    <p class="label">Practicar por tema</p>
    <div class="topics">${Object.entries(TOPICS).map(([k,v])=>{const all=BANK.filter(b=>b.t===k),d=all.filter(b=>mastered(b.id)).length;return `<button class="topic" data-topic="${k}"><b>${esc(v)}</b><small>${d}/${all.length}</small><span class="bar"><i style="width:${d/all.length*100}%"></i></span></button>`;}).join("")}</div>
    <div class="tip"><b>Truco para las multas:</b> leve ($50) son papeles y estado del carro; grave ($100) son maniobras que estorban a otros; muy grave ($150) es lo que pone vidas en peligro.</div>
-   <p class="foot">Preguntas basadas en el Reglamento General de Tránsito y la Ley de Transporte Terrestre. Las multas usan los montos de la reforma (leve $50, grave $100, muy grave $150), tomados de notas de prensa de 2026 (<a href="https://diario.elmundo.sv/politica/asamblea-aprueba-estas-130-infracciones-de-transito-con-sus-nuevas-multas" target="_blank" rel="noopener">El Mundo</a>, <a href="https://www.elsalvador.com/noticias/nacional/multas-semaforos-rojo-vmt/1301150/2026/" target="_blank" rel="noopener">El Diario de Hoy</a>). La nota de 7.0 y el tiempo del simulacro son de práctica; confirma los del examen real con tu escuela. Tu avance se guarda en este teléfono.</p>
+   <p class="foot">Preguntas basadas en el Reglamento General de Tránsito, la Ley de Transporte Terrestre y el manual de señales de tu escuela de manejo. Las multas usan los montos de la reforma (leve $50, grave $100, muy grave $150), tomados de notas de prensa de 2026 (<a href="https://diario.elmundo.sv/politica/asamblea-aprueba-estas-130-infracciones-de-transito-con-sus-nuevas-multas" target="_blank" rel="noopener">El Mundo</a>, <a href="https://www.elsalvador.com/noticias/nacional/multas-semaforos-rojo-vmt/1301150/2026/" target="_blank" rel="noopener">El Diario de Hoy</a>). La nota de 7.0 y el tiempo del simulacro son de práctica; confirma los del examen real con tu escuela. Tu avance se guarda en este teléfono.</p>
   </div>`);
   app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;
     if(g==="daily")start(smartPick(BANK,10),"Práctica del día");
