@@ -314,7 +314,7 @@ const Q=[
  ["peatones","¿Se puede subir o bajar de un vehículo en movimiento?","No, está prohibido","Sí, si va despacio","Solo en buses","Tampoco viajar en estribos o parrillas (RGT art. 95)."],
  ["peatones","¿Puede ir un pasajero sentado a la izquierda del conductor?","No, está prohibido","Sí, si cabe","Solo en distancias cortas","Más de una persona en el asiento del conductor es falta grave, $100."],
  ["peatones","¿Cuántas personas pueden ir como máximo en una moto de dos ruedas?","Dos, si tiene asiento trasero","Tres","Las que quepan","Y los dos con casco bien sujeto (RGT art. 128)."],
- ["peatones","¿Quién debe usar casco en una moto?","El conductor y su acompañante","Solo el conductor","Solo en carretera","RGT art. 128. Andar sin casco es falta muy grave, $150, según la reforma."],
+ ["peatones","¿Quién debe usar casco en una moto?","El conductor y su acompañante","Solo el conductor","Solo en carretera","RGT art. 128. Andar sin casco es falta grave, $100, en el cuadro de multas (una nota de 2026 dice que pasó a muy grave)."],
  ["peatones","¿Puede un motociclista llevar paquetes que le impidan agarrar el timón con las dos manos?","No, está prohibido","Sí, si son pequeños","Sí, en distancias cortas","Debe conducir con libertad de movimiento y las dos manos en el manubrio (RGT art. 128)."],
  ["peatones","¿Por dónde deben circular las bicicletas?","Por la derecha, lo más cerca de la orilla","Por el centro","Por la acera","Y en fila, una tras otra (RGT art. 129)."],
  ["peatones","¿Pueden las bicicletas circular por carreteras de 60 km/h o más?","No, salvo eventos autorizados","Sí, siempre","Solo de día","RGT art. 129."],
@@ -390,12 +390,120 @@ const Q=[
  ["normas","Al acercarte a una zona de obras que cierra tu carril, ¿cuándo te pasas al carril libre?","Con suficiente anticipación, no hasta estar encima","Al último momento","Cuando el abanderado te pite","Así lo indica el manual en la señalización de obras."]
 ];
 
-/* Multas (montos de la reforma; notas de prensa 2026) */
+/* Multas: cuadro completo del manual de la escuela (Ley de Transporte Terrestre, art. 117). [conducta, categoría, numeral] */
 const FINES=[
- ["Dar vuelta en U donde no está permitido","leve"],["Rebasar sin avisar con la direccional","leve"],["No usar las direccionales","leve"],["No llevar la licencia o la tarjeta de circulación","leve"],["Andar con documentos vencidos","leve"],["Placas que no se ven bien","leve"],["Estacionarse lejos de la cuneta o en sentido contrario","leve"],["Llantas lisas o en mal estado","leve"],["Manejar con luces altas en la ciudad","leve"],["Escape con ruido excesivo","leve"],["Tirar basura desde el carro","leve"],["Anuncios que tapan la visibilidad del conductor","leve"],
- ["No usar el cinturón de seguridad","grave"],["Rebasar la doble línea amarilla","grave"],["No ceder el paso a peatones o ciclistas","grave"],["No ceder el paso a una ambulancia","grave"],["Estacionarse en doble fila","grave"],["Estacionarse en una curva o tramo angosto","grave"],["Manejar en zigzag","grave"],["No hacer fila en un embotellamiento","grave"],["Subir o bajar pasajeros en una esquina","grave"],["Desobedecer a un agente de tránsito","grave"],["Andar sin luces de freno o sin espejos","grave"],["Más de una persona en el asiento del conductor","grave"],
- ["Pasarse la luz roja","mgrave"],["No respetar la señal de ALTO o ceda el paso","mgrave"],["Manejar bajo efectos del alcohol","mgrave"],["Negarse a la prueba de alcohol","mgrave"],["Usar el celular mientras manejas","mgrave"],["Exceso de velocidad","mgrave"],["Manejar en sentido contrario","mgrave"],["Hacer piques o disputarse la vía","mgrave"],["Irse del lugar de un accidente","mgrave"],["Manejar moto sin casco","mgrave"],["Niños sin silla de seguridad","mgrave"],["Estacionarse en una parada de bus","mgrave"],["Estacionarse frente a la entrada de un hospital o banco","mgrave"],["Frenos en mal estado","mgrave"],["Manejar con licencia suspendida","mgrave"],["Intentar sobornar a un agente","mgrave"]
+ // LEVES $50
+ ["Virar en U donde no está permitido","leve",1],
+ ["Rebasar a otro vehículo sin antes indicar la maniobra","leve",2],
+ ["Circular con las placas no visibles","leve",3],
+ ["No portar la tarjeta de circulación","leve",4],
+ ["Conducir con la licencia suspendida","leve",5],
+ ["Circular con un vehículo no matriculado","leve",6],
+ ["Conducir con licencia extranjera fuera del tiempo permitido","leve",7],
+ ["Conducir con la licencia vencida (caducada)","leve",8],
+ ["Circular con una sola placa","leve",9],
+ ["No llevar las placas en el lugar adecuado","leve",10],
+ ["Usar más placas de las permitidas","leve",12],
+ ["No portar la licencia de conducir","leve",13],
+ ["Circular con un vehículo de placas nacionales fuera de la jornada laboral sin autorización","leve",14],
+ ["No inscribir a tiempo en el Registro los documentos de propiedad o traspaso del vehículo","leve",15],
+ ["Estacionarse a más de 30 cm de la cuneta","leve",16],
+ ["Estacionarse en sentido contrario a la circulación","leve",17],
+ ["Estacionarse en el espacio exclusivo para personas con discapacidad o embarazadas","leve",18],
+ ["Estacionarse frente a una cochera que no le corresponde","leve",19],
+ ["Circular con escape libre o bazuca que hace demasiado ruido","leve",20],
+ ["Usar pitos de aire o bocinas donde el reglamento lo prohíbe","leve",21],
+ ["Obstruir por completo la calle con entierros, desfiles o eventos deportivos","leve",22],
+ ["Conducir con luz alta en la ciudad","leve",23],
+ ["No llevar el distintivo rojo de día, o la señal reflectiva de noche, cuando la carga sobresale atrás","leve",24],
+ ["Circular sin el banderín de aprendizaje (la multa es para el instructor)","leve",25],
+ ["No portar llanta de repuesto o circular con llantas lisas","leve",26],
+ ["Tener parcialmente sin funcionar una luz delantera o trasera","leve",27],
+ ["No portar los triángulos reflectivos","leve",28],
+ ["Usar halógenos en la ciudad o a más de 75 cm del suelo","leve",30],
+ ["Llevar anuncios en ventanillas o parabrisas que tapen la visibilidad","leve",31],
+ ["Tirar basura desde el vehículo","leve",32],
+ ["Llevar vidrios polarizados más oscuros de lo permitido","leve","32-A"],
+ // GRAVES $100
+ ["Conducir haciendo zigzag","grave",33],
+ ["No ceder el paso a vehículos de emergencia con sirena y luces encendidas","grave",34],
+ ["No respetar la fila en un congestionamiento o meterse a un cruce sabiendo que lo va a bloquear","grave",35],
+ ["No bajar la velocidad frente a escuelas, hospitales, centros deportivos o mercados","grave",36],
+ ["Rebasar a otro vehículo en una bocacalle","grave",37],
+ ["Colocarse en un carril que no le corresponde en la bocacalle para arrancar","grave",38],
+ ["Acelerar cuando otro vehículo lo está rebasando","grave",39],
+ ["Rebasar la doble línea amarilla central","grave",40],
+ ["No atender la indicación de parar de un agente de la PNC","grave",41],
+ ["Conducir con una licencia que no corresponde al tipo de vehículo","grave",42],
+ ["Circular con placas de vendedor de vehículos cuando el carro no está en venta","grave",43],
+ ["Circular con placas extranjeras sin permiso o pasado el tiempo permitido","grave",44],
+ ["Negarse a presentar los documentos a la autoridad","grave",46],
+ ["Trasladar cadáveres sin autorización","grave",47],
+ ["Estacionarse en doble fila","grave",48],
+ ["Estacionarse en curvas o tramos angostos","grave",49],
+ ["No respetar el derecho de vía o interceptar la vía","grave",50],
+ ["No ceder el paso a peatones en zona de seguridad o que estén en peligro","grave",51],
+ ["Llevar pasajeros a la izquierda del conductor","grave",52],
+ ["No respetar las señales de precaución (preventivas)","grave",53],
+ ["No cambiar a luz baja al encontrarse con un vehículo de frente","grave",54],
+ ["No tener espejo retrovisor ni espejo lateral izquierdo","grave",55],
+ ["No tener luz de freno","grave",56],
+ ["Ocasionar un accidente por fallas mecánicas","grave",57],
+ ["Subir o bajar pasajeros en esquinas o lugares no permitidos","grave",58],
+ ["Llevar exceso de carga o carga voluminosa mal acomodada","grave",59],
+ ["No usar el cinturón de seguridad","grave",61],
+ ["Circular con carretas de ruedas metálicas en calles pavimentadas, o con tractores y maquinaria en vías de mucho tránsito","grave",62],
+ ["Conducir motocicleta sin casco","grave",63],
+ ["Ir más de dos personas en una motocicleta","grave",64],
+ ["Detenerse encima de la zona de seguridad peatonal (paso de cebra)","grave",65],
+ ["No ceder el paso a peatones que van cruzando por el paso peatonal","grave",66],
+ // MUY GRAVES $150
+ ["Retroceder o hacer maniobras en vías de mucho tránsito","mgrave",67],
+ ["Conducir en sentido contrario","mgrave",68],
+ ["Circular a mayor velocidad de la permitida","mgrave",69],
+ ["Disputarse la vía con otro vehículo","mgrave",70],
+ ["Rebasar en curvas, puentes, tramos angostos o al acercarse a ellos","mgrave",71],
+ ["No respetar el carril correcto al virar a la izquierda","mgrave",72],
+ ["Abandonar el vehículo descompuesto en la calle por más de 24 horas","mgrave",73],
+ ["Rebasar a alta velocidad un bus o microbús escolar mientras suben o bajan alumnos","mgrave",74],
+ ["Conducir con licencia falsificada o haciéndose pasar por el dueño de la licencia","mgrave",75],
+ ["Transportar personas cobrando sin el permiso correspondiente","mgrave",76],
+ ["Conducir un vehículo con placas que pertenecen a otro","mgrave",77],
+ ["Circular sin placas o con placas que no son de la emisión vigente","mgrave",78],
+ ["Circular con placas falsificadas","mgrave",79],
+ ["Tener borrado o alterado el número de chasis o motor, o datos que no coinciden con la tarjeta","mgrave",80],
+ ["No portar el comprobante de la revisión técnica vehicular","mgrave",81],
+ ["Intentar sobornar a las autoridades de tránsito","mgrave",82],
+ ["Conducir vehículos o motos en playas o sitios no autorizados","mgrave",83],
+ ["Circular por el carril izquierdo sin ir rebasando","mgrave",84],
+ ["Conducir sin estar autorizado (sin licencia)","mgrave",85],
+ ["Estacionarse en zona prohibida o eje preferencial","mgrave",86],
+ ["Estacionarse en una parada de buses","mgrave",87],
+ ["Estacionarse en zona de carga en horas restringidas","mgrave",88],
+ ["Estacionarse en una zona de seguridad señalizada","mgrave",89],
+ ["Estacionarse sobre la acera","mgrave",90],
+ ["Estacionarse frente a la entrada de edificios públicos, hoteles, bancos, hospitales o casas, bloqueando el acceso","mgrave",91],
+ ["Hacer reparaciones permanentes en la vía pública","mgrave",92],
+ ["Circular de noche con las luces apagadas","mgrave",93],
+ ["Conducir con el motor apagado","mgrave",94],
+ ["No respetar la señal de ALTO o de ceda el paso","mgrave",95],
+ ["Pasarse la luz roja del semáforo","mgrave",96],
+ ["Rebasar cuando viene otro vehículo de frente y causar peligro","mgrave",97],
+ ["Conducir con los frenos en mal estado","mgrave",98],
+ ["Usar la calle para carreras sin autorización","mgrave",99],
+ ["Conducir bajo efectos del alcohol o drogas","mgrave",100],
+ ["No obedecer las señales del personal que trabaja en la vía","mgrave",101],
+ ["Quitar el sistema de control de emisiones del vehículo","mgrave",102],
+ ["Usar el celular o aparatos electrónicos al manejar, o llevar en brazos o piernas a una persona, animal u objeto","mgrave","102-A"],
+ ["Usar gasolina con plomo por encima del límite","mgrave",103],
+ ["Usar diésel con azufre por encima del límite permitido","mgrave",104],
+ ["Irse del lugar del accidente","mgrave",105],
+ ["Pintar la calle sin autorización o dañar o quitar señales viales","mgrave",106],
+ ["Instalar sirenas o luces rotativas en vehículos no autorizados","mgrave",107],
+ ["Modificar el motor sin autorización para que corra más","mgrave",108],
+ ["Prestar las placas del vehículo para que otro las use","mgrave",109]
 ];
+const NOTE={5:"Aunque suena fuerte, en el cuadro está como leve. Manejar sin licencia (n.º 85) sí es muy grave.",63:"Ojo: una nota de prensa de 2026 dice que con la reforma pasó a muy grave. Confírmalo con tu instructor.",81:"Suena a papeles, pero en el cuadro está como muy grave.",84:"Aunque no parezca peligrosa, en el cuadro está como muy grave.",93:"Luces apagadas de noche es muy grave; una luz fallando es leve (n.º 27).",36:"Frente a escuelas el límite es 10 km/h (RGT art. 146)."};
 const CAT={leve:["Leve","$50","Leve: papeles y estado del carro."],grave:["Grave","$100","Grave: maniobras que estorban o arriesgan a otros."],mgrave:["Muy grave","$150","Muy grave: lo que pone vidas en peligro."]};
 const TOPICS={senales:"Señales",normas:"Reglas de circulación",peatones:"Peatones, pasajeros y motos",carro:"El carro y sus papeles",multas:"Multas",seguridad:"Velocidad, alcohol y licencia"};
 
@@ -469,7 +577,10 @@ const LESSONS=[
  {id:"mul",t:"Multas y puntos",topic:"multas",pts:[
   ["<b>Leve $50</b>: papeles y estado del carro (licencia, placas, llantas lisas, luces altas en ciudad, vuelta en U prohibida).",""],
   ["<b>Grave $100</b>: maniobras que estorban (cinturón, doble línea amarilla, no ceder el paso, doble fila, zigzag).",""],
-  ["<b>Muy grave $150</b>: lo que pone vidas en peligro (alcohol, rojo, ALTO, velocidad, celular, casco, huir de un accidente).",""],
+  ["<b>Muy grave $150</b>: lo que pone vidas en peligro (alcohol, rojo, ALTO, velocidad, celular, sentido contrario, rebasar en curvas o puentes, huir de un accidente).",""],
+  ["<b>Las raras que hay que memorizar</b>: licencia suspendida es <b>leve</b>; no portar la revisión técnica, ir por el carril izquierdo sin rebasar, luces apagadas de noche y abandonar el carro más de 24 h son <b>muy graves</b>; moto sin casco es <b>grave</b> en el cuadro.","cuadro de multas"],
+  ["<b>Estacionarse</b>: a más de 30 cm, en sentido contrario, en espacio de discapacitados o frente a cochera ajena = leve; doble fila o curva = grave; acera, parada de bus, zona prohibida, zona de carga o frente a entradas = muy grave.","cuadro de multas"],
+  ["<b>Placas</b>: no visibles, una sola, mal colocadas o de más = leve; de vendedor sin estar en venta = grave; sin placas, ajenas, falsas o prestadas = muy grave.","cuadro de multas"],
   ["Puntos: leve <b>1</b>, grave <b>3</b>, muy grave <b>6</b>. La licencia particular se suspende al pasar de <b>15</b>.","reforma 2023"],
   ["Con multas pendientes <b>no renuevas</b> la tarjeta de circulación. Para defenderte de una esquela tienes <b>5 días hábiles</b>.","LTT arts. 117 y 119"]]},
  {id:"lic",t:"Licencia, alcohol y accidentes",topic:"seguridad",pts:[
@@ -509,7 +620,7 @@ SIGNS.forEach(([n,s,d,g,txt],i)=>{
  ["sf5","¿Qué indican las señales verdes con letras blancas?","Destinos y distancias","Prohibiciones","Peligros","Las azules indican servicios, como hospital o gasolinera."]
 ].forEach(([id,q,ok,w1,w2,ex])=>BANK.push({id,t:"senales",q,build:()=>({opts:[ok,w1,w2],ok}),ex}));
 Q.forEach(([t,q,ok,w1,w2,ex,tr],i)=>BANK.push({id:"q"+i,t,q,build:()=>({opts:[ok,w1,w2],ok}),ex,tr}));
-FINES.forEach(([c,k],i)=>{const lab=k2=>`${CAT[k2][0]} · ${CAT[k2][1]}`;BANK.push({id:"m"+i,t:"multas",q:`¿Qué tipo de falta es: ${c.toLowerCase()}?`,fixed:true,build:()=>({opts:[lab("leve"),lab("grave"),lab("mgrave")],ok:lab(k)}),ex:`Es falta ${CAT[k][0].toLowerCase()}, de ${CAT[k][1]}.`,tr:CAT[k][2]});});
+FINES.forEach(([c,k,n])=>{const lab=k2=>`${CAT[k2][0]} · ${CAT[k2][1]}`;BANK.push({id:"m"+n,t:"multas",q:`¿Qué tipo de falta es: ${c.charAt(0).toLowerCase()+c.slice(1)}?`,fixed:true,build:()=>({opts:[lab("leve"),lab("grave"),lab("mgrave")],ok:lab(k)}),ex:`Es falta ${CAT[k][0].toLowerCase()}, de ${CAT[k][1]} (numeral ${n} del cuadro de multas).`+(NOTE[n]?" "+NOTE[n]:""),tr:CAT[k][2]});});
 
 /* ================= Estado y almacenamiento ================= */
 const KEY="licenciaSV.v2";
@@ -590,7 +701,7 @@ function home(){
    <p class="label">Practicar por tema</p>
    <div class="topics">${Object.entries(TOPICS).map(([k,v])=>{const all=BANK.filter(b=>b.t===k),d=all.filter(b=>mastered(b.id)).length;return `<button class="topic" data-topic="${k}"><b>${esc(v)}</b><small>${d}/${all.length}</small><span class="bar"><i style="width:${d/all.length*100}%"></i></span></button>`;}).join("")}</div>
    <div class="tip"><b>Truco para las multas:</b> leve ($50) son papeles y estado del carro; grave ($100) son maniobras que estorban a otros; muy grave ($150) es lo que pone vidas en peligro.</div>
-   <p class="foot">Preguntas basadas en el Reglamento General de Tránsito, la Ley de Transporte Terrestre y el manual de señales de tu escuela de manejo. Las multas usan los montos de la reforma (leve $50, grave $100, muy grave $150), tomados de notas de prensa de 2026 (<a href="https://diario.elmundo.sv/politica/asamblea-aprueba-estas-130-infracciones-de-transito-con-sus-nuevas-multas" target="_blank" rel="noopener">El Mundo</a>, <a href="https://www.elsalvador.com/noticias/nacional/multas-semaforos-rojo-vmt/1301150/2026/" target="_blank" rel="noopener">El Diario de Hoy</a>). La nota de 7.0 y el tiempo del simulacro son de práctica; confirma los del examen real con tu escuela. Tu avance se guarda en este teléfono.</p>
+   <p class="foot">Preguntas basadas en el Reglamento General de Tránsito, la Ley de Transporte Terrestre y el manual de señales de tu escuela de manejo. Las multas son las 107 infracciones del cuadro del manual de tu escuela (leve $50, grave $100, muy grave $150), contrastado con notas de prensa de 2026 (<a href="https://diario.elmundo.sv/politica/asamblea-aprueba-estas-130-infracciones-de-transito-con-sus-nuevas-multas" target="_blank" rel="noopener">El Mundo</a>, <a href="https://www.elsalvador.com/noticias/nacional/multas-semaforos-rojo-vmt/1301150/2026/" target="_blank" rel="noopener">El Diario de Hoy</a>). La nota de 7.0 y el tiempo del simulacro son de práctica; confirma los del examen real con tu escuela. Tu avance se guarda en este teléfono.</p>
   </div>`);
   app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;
     if(g==="daily")start(smartPick(BANK,10),"Práctica del día");
